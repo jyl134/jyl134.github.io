@@ -14,6 +14,7 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이진용 | Level Designer · Unreal Open World</title>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <!-- 아이콘 (Font Awesome 5) / 폰트 (Pretendard, JetBrains Mono: 숫자 전용) -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
@@ -130,7 +131,7 @@ nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:200;backgrou
 .showcase-frame .yt-facade{border-radius:0;}
 .showcase-cap{padding:12px 2px 0;font-size:.82rem;color:var(--ink-secondary);}
 
-.quick-jump{display:grid;grid-template-columns:repeat(3,1fr);margin-top:28px;border:1px solid var(--border-hairline);border-radius:var(--radius-md);overflow:hidden;}
+.quick-jump{display:grid;grid-template-columns:repeat(4,1fr);margin-top:28px;border:1px solid var(--border-hairline);border-radius:var(--radius-md);overflow:hidden;}
 .quick-jump button{position:relative;display:grid;gap:2px;text-align:left;background:none;border:0;border-right:1px solid var(--border-hairline);
   color:var(--ink-primary);padding:16px 44px 16px 18px;cursor:pointer;transition:background .15s;}
 .quick-jump button:last-child{border-right:0;}
@@ -219,7 +220,7 @@ nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:200;backgrou
 
 /* ==================== WORK (projects) ==================== */
 .work-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;}
-.work-grid .proj-card:first-child{grid-row:span 2;display:flex;flex-direction:column;}
+.work-grid .proj-card:first-child{grid-row:span 3;display:flex;flex-direction:column;}
 .work-grid .proj-card:first-child .proj-thumb{aspect-ratio:auto;flex:1;min-height:260px;}
 .work-grid .proj-card:first-child .proj-name{font-size:1.3rem;}
 .proj-card{cursor:pointer;outline:none;}
@@ -329,6 +330,63 @@ footer{border-top:1px solid var(--border-hairline);padding:24px var(--gutter);te
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 .hc-dot{height:16px;background:linear-gradient(var(--border-strong),var(--border-strong)) center/100% 3px no-repeat;}
 .hc-dot.active{background:linear-gradient(var(--accent),var(--accent)) center/100% 3px no-repeat;}
+/* DP AI level pipeline case */
+.ai-lead{font-size:.95rem;line-height:1.85;color:var(--ink-secondary);}
+.ai-lead strong,.ai-gain li strong{color:var(--ink-primary);font-weight:600;}
+.ai-roles{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border-hairline);border:1px solid var(--border-hairline);border-radius:var(--radius-sm);overflow:hidden;}
+.ai-roles > div{background:var(--bg-base);padding:12px 14px;display:flex;flex-direction:column;gap:4px;}
+.ai-roles b{font-size:.8rem;font-weight:600;}
+.ai-roles .me b{color:var(--accent);}
+.ai-roles span{font-size:.82rem;color:var(--ink-secondary);line-height:1.6;}
+.ai-flow{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0;padding:0;}
+.ai-flow li{border:1px solid var(--border-hairline);border-radius:var(--radius-sm);padding:12px;display:flex;flex-direction:column;gap:6px;background:var(--bg-surface);}
+.ai-flow li.me{border-color:var(--accent-dim);}
+.ai-flow b{font-size:.86rem;font-weight:600;}
+.ai-flow .ai-d{font-size:.78rem;color:var(--ink-secondary);line-height:1.55;}
+.ai-who{align-self:flex-start;flex-shrink:0;font-family:var(--font-en);font-size:.66rem;font-weight:600;padding:1px 6px;border-radius:3px;border:1px solid var(--border-strong);color:var(--ink-muted);}
+.me .ai-who{border-color:var(--accent);color:var(--accent);}
+.ai-chips{display:flex;flex-wrap:wrap;gap:6px;}
+.ai-chips span{font-size:.76rem;padding:3px 10px;border:1px solid var(--border-strong);border-radius:999px;color:var(--ink-secondary);}
+.ai-note{font-size:.78rem;color:var(--ink-muted);line-height:1.6;}
+.ai-gains{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.ai-gain{border:1px solid var(--border-hairline);border-radius:var(--radius-sm);padding:14px 16px;}
+.ai-gain h4{font-size:.86rem;font-weight:600;margin:0 0 10px;}
+.ai-gain ul{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:6px;}
+.ai-gain li{font-size:.8rem;line-height:1.6;color:var(--ink-secondary);}
+.ai-report{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-size:.84rem;color:var(--accent);text-decoration:none;border:1px solid var(--accent-dim);border-radius:var(--radius-sm);padding:8px 14px;}
+.ai-report:hover{background:var(--accent-dim);color:var(--ink-primary);}
+.ai-stages{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;}
+.ai-stage{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.ai-stage .wf-img-wrap img{aspect-ratio:4/3;object-fit:cover;}
+.ai-stage figcaption{display:flex;flex-direction:column;gap:3px;}
+.ai-stage-n{font-family:var(--font-mono);font-size:.66rem;color:var(--accent);}
+.ai-stage b{font-size:.84rem;font-weight:600;}
+.ai-stage .ai-d{font-size:.76rem;color:var(--ink-secondary);line-height:1.55;}
+.ai-calls-wrap{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:16px;align-items:start;}
+.ai-calls{display:flex;flex-direction:column;gap:10px;}
+.ai-call{border:1px solid var(--border-hairline);border-left:2px solid var(--accent);border-radius:var(--radius-sm);padding:12px 14px;background:var(--bg-surface);}
+.ai-call-k{font-size:.72rem;color:var(--accent);}
+.ai-call-me{font-size:.86rem;font-weight:600;line-height:1.65;margin:6px 0 8px;}
+.ai-call-ai{display:flex;gap:8px;align-items:baseline;font-size:.8rem;color:var(--ink-secondary);line-height:1.6;}
+.ai-result{margin:0;display:flex;flex-direction:column;gap:6px;}
+.ai-result .wf-img-wrap img{max-height:560px;}
+.ai-result figcaption{font-size:.76rem;color:var(--ink-muted);}
+.hero-meta .meta-link{cursor:pointer;transition:background .15s;}
+.hero-meta .meta-link:hover,.hero-meta .meta-link:focus-visible{background:var(--bg-surface);outline:none;}
+.hero-meta .meta-link dt::after{content:"\2192";margin-left:6px;color:var(--accent);}
+button.hl-tag{font-family:var(--font-en);background:none;cursor:pointer;color:var(--accent);border-color:var(--accent-dim);}
+button.hl-tag:hover{border-color:var(--accent);}
+.phil-link{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:0;background:none;border:0;color:var(--accent);font:inherit;font-size:.84rem;cursor:pointer;}
+.phil-link:hover{text-decoration:underline;}
+@media(max-width:1100px){
+  .quick-jump{grid-template-columns:1fr 1fr;}
+  .quick-jump button:nth-child(2n){border-right:0;}
+  .quick-jump button:nth-child(-n+2){border-bottom:1px solid var(--border-hairline);}
+}
+@media(max-width:900px){
+  .ai-flow{grid-template-columns:1fr 1fr;}
+  .ai-roles,.ai-gains,.ai-calls-wrap{grid-template-columns:1fr;}
+}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
   .fade-in{opacity:1;transform:none;transition:none;}
@@ -417,7 +475,7 @@ footer{border-top:1px solid var(--border-hairline);padding:24px var(--gutter);te
       <div><dt>Experience</dt><dd>4.5+ years</dd></div>
       <div><dt>Engine</dt><dd>UE5 · UE4</dd></div>
       <div><dt>Shipped stages</dt><dd>149</dd></div>
-      <div><dt>AI level pipeline</dt><dd>6 levels / 1 month</dd></div>
+      <div class="meta-link" data-modal="dpai" role="button" tabindex="0"><dt>AI level pipeline</dt><dd>6 levels / 6 weeks</dd></div>
     </dl>
   </div>
 
@@ -436,6 +494,7 @@ footer{border-top:1px solid var(--border-hairline);padding:24px var(--gutter);te
     <button data-modal="kings"><span class="qj-idx">01</span><span class="qj-t">Kingsroad</span><span class="qj-s">Netmarble Neo · UE5 · Open world, raid</span><i class="fa fa-arrow-right"></i></button>
     <button data-modal="memento"><span class="qj-idx">02</span><span class="qj-t">RE:MEMENTO</span><span class="qj-s">Blackstorm · UE5 · Open world RPG</span><i class="fa fa-arrow-right"></i></button>
     <button data-modal="closers"><span class="qj-idx">03</span><span class="qj-t">CLOSERS RT</span><span class="qj-s">Naddic Games · UE4 · Stage RPG</span><i class="fa fa-arrow-right"></i></button>
+    <button data-modal="dpai"><span class="qj-idx">04</span><span class="qj-t">AI Level Pipeline</span><span class="qj-s">Netmarble Neo · UE5 · Dark Priest</span><i class="fa fa-arrow-right"></i></button>
   </div>
 </div>
 </section>
@@ -461,7 +520,7 @@ footer{border-top:1px solid var(--border-hairline);padding:24px var(--gutter);te
             <div class="exp-meta"><div class="company-logo-box"><img src="./넷마블_네오.png" alt="NETMARBLE NEO" /></div><div class="exp-year" data-i18n="exp0_year">2026.10 ~ 재직 중</div><div class="exp-company">NETMARBLE NEO</div></div>
             <div class="exp-main"><div class="exp-game-title" data-i18n="exp0_game">다크프리스트 (DP)</div>
               <span class="exp-role-badge" data-i18n="exp0_role">콘텐츠 기획 / AI 기반 레벨 디자인</span>
-              <div class="exp-desc" data-i18n="exp0_desc">UE5 신규 MMORPG의 필드 사냥터·던전 등 핵심 콘텐츠 및 레벨 기획. Claude Code·MCP 연동 AI 제작 파이프라인으로 사냥터 2종·던전 3종·내러티브 레벨 1종을 1개월 만에 완료.</div>
+              <div class="exp-desc" data-i18n="exp0_desc">UE5 신규 MMORPG의 필드 사냥터·던전 등 핵심 콘텐츠 및 레벨 기획. Claude Code·MCP 연동 AI 제작 파이프라인으로 사냥터 2종·던전 3종·내러티브 레벨 1종을 6주 만에 완료.</div>
               <div class="exp-tags"><span class="exp-tag">MMORPG</span><span class="exp-tag">Claude Code · MCP</span>
                 <span class="exp-tag" data-i18n="tag_ai_pipeline">AI 레벨 파이프라인</span><span class="exp-tag">UE5 Data Layer</span></div>
             </div>
@@ -537,14 +596,14 @@ footer{border-top:1px solid var(--border-hairline);padding:24px var(--gutter);te
           <div class="hc-work-title" data-i18n="hc_work_title">주요 업무 및 성과</div>
           <div class="hc-work-text">
             <ul>
-              <li data-i18n="hc_dp_w1"><strong>AI 워크플로우 기반 사냥터·던전 제작:</strong> Claude Code·MCP 연동 AI 워크플로우로 500×500 규모 대형 사냥터 2종과 200×200 규모 던전 3종의 동선·전투 공간 기획 및 레벨 구축을 진행. 사냥터는 2주 만에 기획 컨펌과 아트 발주 문서 전달까지 마쳤고, 내러티브 레벨을 포함한 전 과정을 1개월 만에 완료.</li>
+              <li data-i18n="hc_dp_w1"><strong>AI 워크플로우 기반 사냥터·던전 제작:</strong> Claude Code·MCP 연동 AI 워크플로우로 500×500 규모 대형 사냥터 2종과 200×200 규모 던전 3종의 동선·전투 공간 기획 및 레벨 구축을 진행. 사냥터는 2주 만에 기획 컨펌과 아트 발주 문서 전달까지 마쳤고, 내러티브 레벨을 포함한 전 과정을 6주 만에 완료.</li>
               <li data-i18n="hc_dp_w2"><strong>데이터레이어 기반 내러티브 레벨:</strong> 언리얼 엔진 5 Data Layer를 활용해 서사 전개에 따라 변화하는 내러티브 레벨 1종 완성.</li>
               <li data-i18n="hc_dp_w3"><strong>범용 AI 레벨 제작 툴 구축:</strong> Claude Code와 MCP를 로컬 환경에 연동해 기획 문서 작성부터 더미 레벨 목업까지 이어지는 자체 툴을 개발. 최신 레벨 디자인 트렌드와 표준화된 문서 양식을 지속적으로 학습시켜 장르에 관계없이 빠르게 프로토타이핑할 수 있도록 고도화했으며, 이 툴로 위 사냥터·던전·내러티브 레벨을 단기간에 산출하고 아트 파트와의 발주·협업 속도를 크게 단축. 팀 내 AI 활용 레벨 디자인 프로세스 확장에 기여.</li>
             </ul>
           </div>
           <div class="hc-tags-new">
             <span class="hl-tag" data-i18n="hc_dp_t1">사냥터·던전 기획</span>
-            <span class="hl-tag" data-i18n="tag_ai_pipeline">AI 레벨 파이프라인</span>
+            <button class="hl-tag" data-modal="dpai"><span data-i18n="tag_ai_pipeline">AI 레벨 파이프라인</span>&nbsp;<i class="fa fa-arrow-right"></i></button>
             <span class="hl-tag">Claude Code · MCP</span>
             <span class="hl-tag">UE5 Data Layer</span>
             <span class="hl-tag" data-i18n="hc_dp_t5">아트 발주</span>
@@ -674,6 +733,10 @@ footer{border-top:1px solid var(--border-hairline);padding:24px var(--gutter);te
       <div class="proj-thumb"><img src="./클로저스RT.webp" alt="CLOSERS RT" loading="lazy" /><span class="proj-idx">03</span></div>
       <div class="proj-info"><div class="proj-name" data-i18n="exp4_game">CLOSERS RT (클로저스 RT)</div><div class="proj-line">Naddic Games · Level designer · UE4 · Stage RPG</div></div>
     </div>
+    <div class="proj-card" data-modal="dpai" role="button" tabindex="0" aria-label="다크프리스트 · AI 레벨 파이프라인">
+      <div class="proj-thumb"><img src="./dpai_g_17.webp" alt="길드 아지트 결과" loading="lazy" /><span class="proj-idx">04</span></div>
+      <div class="proj-info"><div class="proj-name" data-i18n="proj4_name">다크프리스트 · AI 레벨 파이프라인</div><div class="proj-line">Netmarble Neo · Level designer · UE5 · AI level pipeline</div></div>
+    </div>
   </div>
 </div>
 </section>
@@ -696,7 +759,8 @@ footer{border-top:1px solid var(--border-hairline);padding:24px var(--gutter);te
       <div class="phil-card fade-in"><div class="phil-body"><span class="phil-big">03</span>
           <div class="phil-num" data-i18n="phil3_num">데이터·로직·AI 기반 설계</div>
           <div class="phil-title" data-i18n="phil3_title">AI와 데이터로 설계의 속도와 깊이를 높인다</div>
-          <div class="phil-desc" data-i18n="phil3_desc">BT 로직과 조건별 Data Layer 전환 같은 시스템적 설계 위에, Claude Code·MCP를 연동한 AI 제작 파이프라인을 더해 기획 문서부터 더미 레벨 목업까지의 과정을 빠르게 반복합니다. 이 방식으로 대형 사냥터 2종·던전 3종·내러티브 레벨 1종을 1개월 만에 완성했고, 팀 전체가 함께 쓰는 AI 레벨 디자인 프로세스를 만들어 가고 있습니다.</div>
+          <div class="phil-desc" data-i18n="phil3_desc">BT 로직과 조건별 Data Layer 전환 같은 시스템적 설계 위에, Claude Code·MCP를 연동한 AI 제작 파이프라인을 더해 기획 문서부터 더미 레벨 목업까지의 과정을 빠르게 반복합니다. 이 방식으로 대형 사냥터 2종·던전 3종·내러티브 레벨 1종을 6주 만에 완성했고, 팀 전체가 함께 쓰는 AI 레벨 디자인 프로세스를 만들어 가고 있습니다.</div>
+          <button class="phil-link" data-modal="dpai"><span data-i18n="phil3_link">AI 레벨 파이프라인 사례 보기</span><i class="fa fa-arrow-right"></i></button>
         </div>
       </div>
     </div>
@@ -1066,6 +1130,102 @@ footer{border-top:1px solid var(--border-hairline);padding:24px var(--gutter);te
   </div>
 </div>
 
+<div class="modal-dimmer" id="modal-dpai">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="modal-header-eyebrow" data-i18n="mod4_eye">Project 04 · Netmarble Neo · UE5 MMORPG (DP)</div>
+        <div class="modal-header-title" data-i18n="mod4_title">다크프리스트 · AI 레벨 생성 규칙으로 만든 레벨</div>
+      </div>
+      <button class="modal-close" aria-label="닫기"><i class="fa fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-tabs" id="tabs-dpai">
+          <button class="modal-tab active" data-panel="dpai-rules"><span class="tab-idx">01</span><span data-i18n="da_tab1">규칙과 결과</span></button>
+          <button class="modal-tab" data-panel="dpai-fieldc"><span class="tab-idx">02</span><span data-i18n="da_tab2">필드 C · 죽은 늪지</span></button>
+          <button class="modal-tab" data-panel="dpai-dungeon"><span class="tab-idx">03</span><span data-i18n="da_tab3">에픽 던전 A</span></button>
+          <button class="modal-tab" data-panel="dpai-guild"><span class="tab-idx">04</span><span data-i18n="da_tab4">길드 아지트</span></button>
+      </div>
+      <div class="modal-content" id="content-dpai">
+            <div class="modal-panel active" id="dpai-rules">
+              <div class="spec-grid"><div class="spec"><span class="spec-k">01 · Rules</span><span class="spec-v" data-i18n="da_sp1">9개 분야 · 15개 항목 자동 점검</span></div><div class="spec"><span class="spec-k">02 · First blockout</span><span class="spec-v" data-i18n="da_sp2">요청 당일 가레벨 1차</span></div><div class="spec"><span class="spec-k">03 · Lead time</span><span class="spec-v" data-i18n="da_sp3">약 1달 → 3일 (필드 C)</span></div><div class="spec"><span class="spec-k">04 · Output</span><span class="spec-v" data-i18n="da_sp4">6주 · 레벨 6개 · 문서 10종</span></div></div>
+              <p class="ai-lead" data-i18n="da_intro"><strong>레벨 생성 규칙을 직접 정하고</strong>, 도면과 가레벨을 보며 <strong>판단과 지시</strong>를 내렸습니다. AI 세션 3개는 그 규칙과 지시대로 기획, 가레벨, 점검, 문서를 만들었습니다. 규칙이 있으니 결과가 처음부터 기준에 맞게 나오고, 가레벨부터 문서 완성까지 <strong>한 달 걸리던 일이 3일</strong>로 줄었습니다.</p>
+              <div class="ai-roles"><div class="me"><b data-i18n="da_role_me_k">나</b><span data-i18n="da_role_me">규칙 정의, 판단과 지시, 서밋</span></div><div><b data-i18n="da_role_ai_k">AI 세션 3개</b><span data-i18n="da_role_ai">기획·문서 담당, 레벨 담당, 엔진·퍼포스 담당</span></div><div><b data-i18n="da_role_gem_k">연동 AI</b><span data-i18n="da_role_gem">제미나이 (레퍼런스, 시안 그림)</span></div></div>
+              <div class="wf-divider"></div>
+
+              <div class="wf-step">
+                <div class="wf-step-header"><div class="wf-step-num">1</div><div class="wf-step-title" data-i18n="da_s1_t">제가 정한 AI 레벨 생성 규칙</div></div>
+                <div class="wf-desc" data-i18n="da_s1_d">AI에게 「알아서 만들어 줘」라고 맡기지 않았습니다. 규칙을 먼저 정하고, AI는 그 규칙 안에서 만들고, 점검기가 그 규칙으로 판정합니다. 저는 도면과 가레벨을 보고 방향을 지시합니다.</div>
+                <ol class="ai-flow"><li class="me"><span class="ai-who" data-i18n="da_me">나</span><b data-i18n="da_f1_t">규칙 정의</b><span class="ai-d" data-i18n="da_f1_d">리니지라이크 쿼터뷰 기준, 9개 분야</span></li><li class="ai"><span class="ai-who" data-i18n="da_ai">AI</span><b data-i18n="da_f2_t">규칙 안에서 생성</b><span class="ai-d" data-i18n="da_f2_d">도면, 가레벨, 소품, 내비</span></li><li class="ai"><span class="ai-who" data-i18n="da_ai">AI</span><b data-i18n="da_f3_t">규칙으로 자동 점검</b><span class="ai-d" data-i18n="da_f3_d">15개 항목을 엔진 데이터로 판정</span></li><li class="me"><span class="ai-who" data-i18n="da_me">나</span><b data-i18n="da_f4_t">판단과 지시</b><span class="ai-d" data-i18n="da_f4_d">장르 비교, 차별화, 컨셉 기준으로 도면과 가레벨을 보고 지시</span></li><li class="ai"><span class="ai-who" data-i18n="da_ai">AI</span><b data-i18n="da_f5_t">기준에 맞는 결과</b><span class="ai-d" data-i18n="da_f5_d">가레벨, 컨셉 목업, 레벨 문서</span></li></ol>
+                <div class="ai-chips" data-i18n="da_rules"><span>동선</span><span>공간·규격</span><span>게임 화면</span><span>지형</span><span>소품</span><span>몬스터·리소스</span><span>설정·세계관</span><span>문서·이미지</span><span>작업 안전</span></div>
+                <p class="ai-note" data-i18n="da_rules_note">규칙은 작업 중 지적할 때마다 하나씩 더했고, 한 번 정한 규칙은 다음 레벨부터 처음부터 적용됩니다.</p>
+              </div>
+              <div class="wf-divider"></div>
+
+              <div class="wf-step">
+                <div class="wf-step-header"><div class="wf-step-num">2</div><div class="wf-step-title" data-i18n="da_s2_t">규칙으로 얻은 것</div></div>
+                <div class="ai-gains"><div class="ai-gain"><h4 data-i18n="da_g1_t">정확도 · 위반을 사람이 찾지 않습니다</h4><ul data-i18n="da_g1_d"><li>고칠 때마다 점검기가 동선, 길 폭, 카메라 가림을 다시 판정</li><li>첫 점검에서 문서와 달리 충돌이 켜진 <strong>소품 7,169개</strong>를 찾아 바로잡음</li><li>실제 게임 카메라를 재현해, 화면에서 가려지는 곳을 미리 계산</li></ul></div><div class="ai-gain"><h4 data-i18n="da_g2_t">기간 · 한 달이 3일로 줄었습니다</h4><ul data-i18n="da_g2_d"><li>필드 C, 에픽 던전 3, 길드 아지트는 <strong>요청 당일 가레벨 1차</strong></li><li>가레벨부터 문서 완성까지 기존 <strong>약 1달</strong>에서 필드 C <strong>3일</strong>로</li><li>규칙과 생성 스크립트를 다음 레벨에 그대로 씀</li></ul></div><div class="ai-gain"><h4 data-i18n="da_g3_t">비용 · 기획 단계에서 검증합니다</h4><ul data-i18n="da_g3_d"><li>가레벨, 컨셉 목업, 레벨 문서를 <strong>기획자 1명이 AI로</strong> 만듦</li><li><strong>제미나이를 연동</strong>해 레퍼런스 그림과 완성 느낌 시안을 미리 뽑음</li><li>아트 작업 전에 공간과 게임 화면을 확인해, 되돌리는 작업을 줄임</li></ul></div></div>
+              </div>
+              <div class="wf-divider"></div>
+              <a class="ai-report" href="./dp_ai_report.html" target="_blank" rel="noopener"><i class="fa fa-file-alt"></i> <span data-i18n="da_report">원본 보고서 보기 (HTML)</span></a>
+              <p class="ai-note" data-i18n="da_blur">개발 중인 프로젝트라 그림은 블러 처리했습니다. 도면과 배치도는 형태만 보이게 약하게, 완성 결과물은 강하게 흐렸습니다.</p>
+            </div>
+
+            <div class="modal-panel" id="dpai-fieldc">
+              <div class="spec-grid"><div class="spec"><span class="spec-k">01 · Size</span><span class="spec-v">640 × 640 m</span></div><div class="spec"><span class="spec-k">02 · Scope</span><span class="spec-v" data-i18n="da_c_sp2">사냥터 16곳</span></div><div class="spec"><span class="spec-k">03 · Lead time</span><span class="spec-v" data-i18n="da_c_sp3">가레벨→문서 3일 (기존 약 1달)</span></div><div class="spec"><span class="spec-k">04 · Reference</span><span class="spec-v" data-i18n="da_c_sp4">제미나이 레퍼런스 17장</span></div></div>
+
+              <div class="wf-step">
+                <div class="wf-step-header"><div class="wf-step-num">1</div><div class="wf-step-title" data-i18n="da_proc_t">단계별 제작 과정</div></div>
+                <div class="ai-stages"><figure class="ai-stage"><div class="wf-img-wrap"><img src="./dpai_c_plan.webp" alt="도면 초안" loading="lazy" /></div><figcaption><span class="ai-stage-n">01</span><b data-i18n="da_c1_t">도면 초안</b><span class="ai-d" data-i18n="da_c1_d">영지 설정을 받아 AI가 사냥터 16곳과 동선을 그림</span></figcaption></figure><figure class="ai-stage"><div class="wf-img-wrap"><img src="./dpai_c_plan9.webp" alt="도면 피드백" loading="lazy" /></div><figcaption><span class="ai-stage-n">02</span><b data-i18n="da_c2_t">도면 피드백</b><span class="ai-d" data-i18n="da_c2_d">도면을 보고 지시하면 AI가 다시 그림. 엔진 작업 전에 큰 틀 확정</span></figcaption></figure><figure class="ai-stage"><div class="wf-img-wrap"><img src="./dpai_c_ref.webp" alt="레퍼런스 그림" loading="lazy" /></div><figcaption><span class="ai-stage-n">03</span><b data-i18n="da_c3_t">레퍼런스 그림</b><span class="ai-d" data-i18n="da_c3_d">제미나이로 사냥터마다 레퍼런스 그림을 미리 뽑음 (17장)</span></figcaption></figure><figure class="ai-stage"><div class="wf-img-wrap"><img src="./dpai_c_check.webp" alt="가레벨, 점검" loading="lazy" /></div><figcaption><span class="ai-stage-n">04</span><b data-i18n="da_c4_t">가레벨, 점검</b><span class="ai-d" data-i18n="da_c4_d">지형, 물길, 소품, 내비를 엔진에 만들고 점검기로 판정</span></figcaption></figure><figure class="ai-stage"><div class="wf-img-wrap"><img src="./dpai_c_doc.webp" alt="문서" loading="lazy" /></div><figcaption><span class="ai-stage-n">05</span><b data-i18n="da_c5_t">문서</b><span class="ai-d" data-i18n="da_c5_d">탑뷰 캡처로 지도를 만들어 레벨 디자인 문서 서밋</span></figcaption></figure></div>
+              </div>
+              <div class="wf-divider"></div>
+
+              <div class="wf-step">
+                <div class="wf-step-header"><div class="wf-step-num">2</div><div class="wf-step-title" data-i18n="da_calls_t">제 판단과 지시 → AI 실행</div></div>
+                <div class="ai-calls-wrap"><div class="ai-calls"><div class="ai-call"><div class="ai-call-k" data-i18n="da_ck1">장르 비교 · 도면 검토</div><div class="ai-call-me" data-i18n="da_cm1">타 리니지라이크 필드와 비교하면 전체 갈래 구조에서 차이가 크다. 섬을 복도로 잇는 구간을, 사냥터가 넓게 맞붙는 덩어리 형태로 바꿀 것</div><div class="ai-call-ai"><span class="ai-who">AI</span><span data-i18n="da_ca1">사냥터끼리 넓은 목으로 붙고 안쪽에 구멍이 뚫린 큰 땅덩어리로 다시 그림</span></div></div><div class="ai-call"><div class="ai-call-k" data-i18n="da_ck2">차별화 · 도면 검토</div><div class="ai-call-me" data-i18n="da_cm2">앞 필드(B)와 진행 구조가 겹친다. 같은 영지 안에서도 필드마다 동선 경험이 달라야 하니, 큰 틀부터 다른 안을 낼 것</div><div class="ai-call-ai"><span class="ai-who">AI</span><span data-i18n="da_ca2">큰 틀 3안(삼각주, 가운데 허브, 층층 하강)을 그림. 그중 삼각주형을 골라 다시 짬</span></div></div><div class="ai-call"><div class="ai-call-k" data-i18n="da_ck3">컨셉 강화 · 도면 검토</div><div class="ai-call-me" data-i18n="da_cm3">「손 모양 나무 늪」이라는 이름이 지형에서 읽혀야 한다. 지형 실루엣 자체를 기괴하게 비틀 것</div><div class="ai-call-ai"><span class="ai-who">AI</span><span data-i18n="da_ca3">섬을 소용돌이로 비틀고, 물 쪽으로 손가락 모양 곶을 뻗음</span></div></div><div class="ai-call"><div class="ai-call-k" data-i18n="da_ck4">월드 연결 · 월드맵 검토</div><div class="ai-call-me" data-i18n="da_cm4">필드 B와 이어지는 월드맵을 기준으로 배치를 정한다. 시안 중 2안 방향으로 맞출 것</div><div class="ai-call-ai"><span class="ai-who">AI</span><span data-i18n="da_ca4">월드맵 시안 2개를 그림. 고른 2안대로 완성된 가레벨 전체를 대각선으로 뒤집어 필드 B 출구와 이음</span></div></div></div>
+                <figure class="ai-result"><div class="wf-img-wrap"><img src="./dpai_c_final.webp" alt="엔진 가레벨 탑뷰" loading="lazy" /></div><figcaption><span data-i18n="da_result">결과</span> · <span data-i18n="da_c_res">엔진 가레벨 탑뷰</span></figcaption></figure></div>
+              </div>
+              <p class="ai-note" data-i18n="da_blur">개발 중인 프로젝트라 그림은 블러 처리했습니다. 도면과 배치도는 형태만 보이게 약하게, 완성 결과물은 강하게 흐렸습니다.</p>
+            </div>
+
+            <div class="modal-panel" id="dpai-dungeon">
+              <div class="spec-grid"><div class="spec"><span class="spec-k">01 · Structure</span><span class="spec-v" data-i18n="da_e_sp1">구역 4 + 보스룸</span></div><div class="spec"><span class="spec-k">02 · Documents</span><span class="spec-v" data-i18n="da_e_sp2">레벨 디자인 · 스토리보드 문서</span></div><div class="spec"><span class="spec-k">03 · Monsters</span><span class="spec-v" data-i18n="da_e_sp3">일반 몬스터는 기존 리소스</span></div><div class="spec"><span class="spec-k">04 · Concept</span><span class="spec-v" data-i18n="da_e_sp4">구역별 제미나이 시안</span></div></div>
+
+              <div class="wf-step">
+                <div class="wf-step-header"><div class="wf-step-num">1</div><div class="wf-step-title" data-i18n="da_proc_t">단계별 제작 과정</div></div>
+                <div class="ai-stages"><figure class="ai-stage"><div class="wf-img-wrap"><img src="./dpai_e1_plan.webp" alt="구성안" loading="lazy" /></div><figcaption><span class="ai-stage-n">01</span><b data-i18n="da_e1_t">구성안</b><span class="ai-d" data-i18n="da_e1_d">컨셉과 진행을 받아 AI가 구역 크기, 통로, 전투 자리를 짬</span></figcaption></figure><figure class="ai-stage"><div class="wf-img-wrap"><img src="./dpai_e1_check.webp" alt="가레벨, 점검" loading="lazy" /></div><figcaption><span class="ai-stage-n">02</span><b data-i18n="da_e2_t">가레벨, 점검</b><span class="ai-d" data-i18n="da_e2_d">엔진에 가레벨을 만들고 동선, 보스 공간을 점검기로 확인</span></figcaption></figure><figure class="ai-stage"><div class="wf-img-wrap"><img src="./dpai_e1_gbcap.webp" alt="가레벨 캡처" loading="lazy" /></div><figcaption><span class="ai-stage-n">03</span><b data-i18n="da_e3_t">가레벨 캡처</b><span class="ai-d" data-i18n="da_e3_d">같은 화면의 가레벨 캡처를 제미나이에 넣어, 구역마다 완성 느낌 시안을 미리 뽑음</span></figcaption></figure><figure class="ai-stage"><div class="wf-img-wrap"><img src="./dpai_e1_mockB.webp" alt="제미나이 시안" loading="lazy" /></div><figcaption><span class="ai-stage-n">04</span><b data-i18n="da_e4_t">제미나이 시안</b><span class="ai-d" data-i18n="da_e4_d">앞 단계의 가레벨 캡처로 뽑은 시안</span></figcaption></figure><figure class="ai-stage"><div class="wf-img-wrap"><img src="./dpai_e1_sb.webp" alt="문서" loading="lazy" /></div><figcaption><span class="ai-stage-n">05</span><b data-i18n="da_e5_t">문서</b><span class="ai-d" data-i18n="da_e5_d">레벨 디자인 문서와 스토리보드 문서를 함께 작성</span></figcaption></figure></div>
+              </div>
+              <div class="wf-divider"></div>
+
+              <div class="wf-step">
+                <div class="wf-step-header"><div class="wf-step-num">2</div><div class="wf-step-title" data-i18n="da_calls_t">제 판단과 지시 → AI 실행</div></div>
+                <div class="ai-calls-wrap"><div class="ai-calls"><div class="ai-call"><div class="ai-call-k" data-i18n="da_ek1">연출 빌드업 · 가레벨 검토</div><div class="ai-call-me" data-i18n="da_em1">던전은 초반 빌드업이 핵심이다. 좁은 계단으로 시야를 좁힌 뒤, 첫 방에 들어서는 순간 충격 장면을 보여 줄 것 (고어 없이)</div><div class="ai-call-ai"><span class="ai-who">AI</span><span data-i18n="da_ea1">좁은 내리막 계단 끝 첫 방에, 매달린 순례자들을 들어서자마자 화면에 잡히는 자리에 둠</span></div></div><div class="ai-call"><div class="ai-call-k" data-i18n="da_ek2">전투 공간 · 가레벨 검토</div><div class="ai-call-me" data-i18n="da_em2">제단은 장식이 아니라 보스전이 벌어지는 바닥이다. 높이차 없는 평면으로 바꿀 것</div><div class="ai-call-ai"><span class="ai-who">AI</span><span data-i18n="da_ea2">두 단 제단을 바닥에 박힌 원판으로 바꿔 보스전 바닥을 비움</span></div></div><div class="ai-call"><div class="ai-call-k" data-i18n="da_ek3">보스 연출 · 가레벨 검토</div><div class="ai-call-me" data-i18n="da_em3">보스룸의 주인공은 영주다. 시선을 빼앗는 요소를 덜어 내고 영주에게 집중시킬 것</div><div class="ai-call-ai"><span class="ai-who">AI</span><span data-i18n="da_ea3">보스룸 석상 3개를 빼고, 옥좌 위 빛 하나로 시선을 모음</span></div></div></div>
+                <figure class="ai-result"><div class="wf-img-wrap"><img src="./dpai_e1_map.webp" alt="전체 도면과 동선" loading="lazy" /></div><figcaption><span data-i18n="da_result">결과</span> · <span data-i18n="da_e_res">전체 도면과 동선</span></figcaption></figure></div>
+              </div>
+              <p class="ai-note" data-i18n="da_blur">개발 중인 프로젝트라 그림은 블러 처리했습니다. 도면과 배치도는 형태만 보이게 약하게, 완성 결과물은 강하게 흐렸습니다.</p>
+            </div>
+
+            <div class="modal-panel" id="dpai-guild">
+              <div class="spec-grid"><div class="spec"><span class="spec-k">01 · Size</span><span class="spec-v">148 × 115 m</span></div><div class="spec"><span class="spec-k">02 · Capacity</span><span class="spec-v" data-i18n="da_g_sp2">클랜 정원 30명 기준</span></div><div class="spec"><span class="spec-k">03 · Lead time</span><span class="spec-v" data-i18n="da_g_sp3">조사부터 가레벨까지 이틀</span></div><div class="spec"><span class="spec-k">04 · Research</span><span class="spec-v" data-i18n="da_g_sp4">30여 게임 사례 조사</span></div></div>
+
+              <div class="wf-step">
+                <div class="wf-step-header"><div class="wf-step-num">1</div><div class="wf-step-title" data-i18n="da_proc_t">단계별 제작 과정</div></div>
+                <div class="ai-stages"><figure class="ai-stage"><div class="wf-img-wrap"><img src="./dpai_g_ref.webp" alt="조사" loading="lazy" /></div><figcaption><span class="ai-stage-n">01</span><b data-i18n="da_h1_t">조사</b><span class="ai-d" data-i18n="da_h1_d">회의록 결정과 30여 게임 사례를 AI가 레퍼런스 문서로 정리 및 검증</span></figcaption></figure><figure class="ai-stage"><div class="wf-img-wrap"><img src="./dpai_g_1.webp" alt="크기안, 1차 배치" loading="lazy" /></div><figcaption><span class="ai-stage-n">02</span><b data-i18n="da_h2_t">크기안, 1차 배치</b><span class="ai-d" data-i18n="da_h2_d">클랜 정원 30명 기준으로 구역 크기를 정해 1차 가레벨</span></figcaption></figure><figure class="ai-stage"><div class="wf-img-wrap"><img src="./dpai_g_17.webp" alt="지시 반영" loading="lazy" /></div><figcaption><span class="ai-stage-n">03</span><b data-i18n="da_h3_t">지시 반영</b><span class="ai-d" data-i18n="da_h3_d">가레벨을 보며 지시한 컨셉(성채 저택)과 배치를 바로 반영</span></figcaption></figure><figure class="ai-stage"><div class="wf-img-wrap"><img src="./dpai_g_cafe.webp" alt="세부 자리, 점검" loading="lazy" /></div><figcaption><span class="ai-stage-n">04</span><b data-i18n="da_h4_t">세부 자리, 점검</b><span class="ai-d" data-i18n="da_h4_d">노점, 카페, 이벤트 자리를 채우고 걷는 거리와 카메라에 보이는 비율 계산</span></figcaption></figure></div>
+              </div>
+              <div class="wf-divider"></div>
+
+              <div class="wf-step">
+                <div class="wf-step-header"><div class="wf-step-num">2</div><div class="wf-step-title" data-i18n="da_calls_t">제 판단과 지시 → AI 실행</div></div>
+                <div class="ai-calls-wrap"><div class="ai-calls"><div class="ai-call"><div class="ai-call-k" data-i18n="da_hk1">공간 컨셉 · 가레벨 검토</div><div class="ai-call-me" data-i18n="da_hm1">기능만 있는 공간에는 머물 이유가 없다. 부유한 저택이나 성을 컨셉으로 잡고, 공간마다 쓰임새가 보이게 할 것</div><div class="ai-call-ai"><span class="ai-who">AI</span><span data-i18n="da_ha1">네모 방 4개와 복도를 성채 저택(성문, 앞마당, 정원, 본관, 훈련 안뜰)으로 다시 짬</span></div></div><div class="ai-call"><div class="ai-call-k" data-i18n="da_hk2">톤 앤 매너 · 가레벨 검토</div><div class="ai-call-me" data-i18n="da_hm2">놀이 공간이 세계관과 동떨어져 보인다. 유럽 거리 분위기로 바꿀 것</div><div class="ai-call-ai"><span class="ai-who">AI</span><span data-i18n="da_ha2">원형 탁자, 파라솔, 차양 카운터가 있는 거리 카페 테라스로 바꿈</span></div></div><div class="ai-call"><div class="ai-call-k" data-i18n="da_hk3">운영 확장 · 가레벨 검토</div><div class="ai-call-me" data-i18n="da_hm3">라이브 이벤트와 클랜 행사를 위한 여백이 필요하다. 상징인 분수는 두고 정원 가운데를 비울 것</div><div class="ai-call-ai"><span class="ai-who">AI</span><span data-i18n="da_ha3">분수 양옆에 빈 이벤트 자리 두 칸을 내고, 게임 카메라에 어느 칸이 보이는지 계산</span></div></div></div>
+                <figure class="ai-result"><div class="wf-img-wrap"><img src="./dpai_g_shot.webp" alt="엔진 가레벨 정원" loading="lazy" /></div><figcaption><span data-i18n="da_result">결과</span> · <span data-i18n="da_h_res">엔진 가레벨 정원</span></figcaption></figure></div>
+              </div>
+              <p class="ai-note" data-i18n="da_blur">개발 중인 프로젝트라 그림은 블러 처리했습니다. 도면과 배치도는 형태만 보이게 약하게, 완성 결과물은 강하게 흐렸습니다.</p>
+            </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <section id="contact">
 <div class="contact-inner">
   <div class="sec-head"><h2><span class="sec-idx">04</span><span data-i18n="contact_title">연락처</span></h2></div>
@@ -1248,16 +1408,16 @@ const I18N = {
     phil2_desc:"하렌할 레이드 중간에 바닥이 무너져내려 새로운 환경과 분위기를 주며, 부서진 유적지에 트리거를 작동시키면 지도에 나오지 않은 새로운 지하 유적을 발견하는 등 예측 불가능한 경험이 탄생하는 유연한 레벨을 지향합니다.",
     phil3_num:"데이터·로직·AI 기반 설계",
     phil3_title:"AI와 데이터로 설계의 속도와 깊이를 높인다",
-    phil3_desc:"BT 로직과 조건별 Data Layer 전환 같은 시스템적 설계 위에, Claude Code·MCP를 연동한 AI 제작 파이프라인을 더해 기획 문서부터 더미 레벨 목업까지의 과정을 빠르게 반복합니다. 이 방식으로 대형 사냥터 2종·던전 3종·내러티브 레벨 1종을 1개월 만에 완성했고, 팀 전체가 함께 쓰는 AI 레벨 디자인 프로세스를 만들어 가고 있습니다.",
+    phil3_desc:"BT 로직과 조건별 Data Layer 전환 같은 시스템적 설계 위에, Claude Code·MCP를 연동한 AI 제작 파이프라인을 더해 기획 문서부터 더미 레벨 목업까지의 과정을 빠르게 반복합니다. 이 방식으로 대형 사냥터 2종·던전 3종·내러티브 레벨 1종을 6주 만에 완성했고, 팀 전체가 함께 쓰는 AI 레벨 디자인 프로세스를 만들어 가고 있습니다.",
     contact_tagline:"새로운 세계를<br>함께 설계할<br><span>기회를 기다립니다.</span>",
     to_top:"맨 위로",
     exp0_year:"2026.10 ~ 재직 중",
     exp0_game:"다크프리스트 (DP)",
     exp0_role:"콘텐츠 기획 / AI 기반 레벨 디자인",
-    exp0_desc:"UE5 신규 MMORPG의 필드 사냥터·던전 등 핵심 콘텐츠 및 레벨 기획. Claude Code·MCP 연동 AI 제작 파이프라인으로 사냥터 2종·던전 3종·내러티브 레벨 1종을 1개월 만에 완료.",
+    exp0_desc:"UE5 신규 MMORPG의 필드 사냥터·던전 등 핵심 콘텐츠 및 레벨 기획. Claude Code·MCP 연동 AI 제작 파이프라인으로 사냥터 2종·던전 3종·내러티브 레벨 1종을 6주 만에 완료.",
     hc_dp_year:"2026.10 ~ 현재",
     hc_dp_desc:"언리얼 엔진 5 기반으로 개발 중인 신규 MMORPG입니다. 필드 사냥터, 던전 등 핵심 콘텐츠와 레벨 기획을 맡아 Claude Code·MCP 기반 AI 제작 파이프라인을 실무에 적용하고 있습니다.",
-    hc_dp_w1:"<strong>AI 워크플로우 기반 사냥터·던전 제작:</strong> Claude Code·MCP 연동 AI 워크플로우로 500×500 규모 대형 사냥터 2종과 200×200 규모 던전 3종의 동선·전투 공간 기획 및 레벨 구축을 진행. 사냥터는 2주 만에 기획 컨펌과 아트 발주 문서 전달까지 마쳤고, 내러티브 레벨을 포함한 전 과정을 1개월 만에 완료.",
+    hc_dp_w1:"<strong>AI 워크플로우 기반 사냥터·던전 제작:</strong> Claude Code·MCP 연동 AI 워크플로우로 500×500 규모 대형 사냥터 2종과 200×200 규모 던전 3종의 동선·전투 공간 기획 및 레벨 구축을 진행. 사냥터는 2주 만에 기획 컨펌과 아트 발주 문서 전달까지 마쳤고, 내러티브 레벨을 포함한 전 과정을 6주 만에 완료.",
     tag_ai_pipeline:"AI 레벨 파이프라인",
     hc_dp_w2:"<strong>데이터레이어 기반 내러티브 레벨:</strong> 언리얼 엔진 5 Data Layer를 활용해 서사 전개에 따라 변화하는 내러티브 레벨 1종 완성.",
     hc_dp_w3:"<strong>범용 AI 레벨 제작 툴 구축:</strong> Claude Code와 MCP를 로컬 환경에 연동해 기획 문서 작성부터 더미 레벨 목업까지 이어지는 자체 툴을 개발. 최신 레벨 디자인 트렌드와 표준화된 문서 양식을 지속적으로 학습시켜 장르에 관계없이 빠르게 프로토타이핑할 수 있도록 고도화했으며, 이 툴로 위 사냥터·던전·내러티브 레벨을 단기간에 산출하고 아트 파트와의 발주·협업 속도를 크게 단축. 팀 내 AI 활용 레벨 디자인 프로세스 확장에 기여.",
@@ -1297,7 +1457,125 @@ const I18N = {
     sp_cs_1:"5의 배수 스테이지에 특수 기믹",
     sp_cs_2:"차원 균열 · 억제기 · 차원 압력",
     sp_cs_3:"Auto / Manual 동선 분리",
-    copy_btn:"복사"
+    copy_btn:"복사",
+    mod4_eye:"Project 04 · Netmarble Neo · UE5 MMORPG (DP)",
+    mod4_title:"다크프리스트 · AI 레벨 생성 규칙으로 만든 레벨",
+    proj4_name:"다크프리스트 · AI 레벨 파이프라인",
+    phil3_link:"AI 레벨 파이프라인 사례 보기",
+    da_tab1:"규칙과 결과",
+    da_tab2:"필드 C · 죽은 늪지",
+    da_tab3:"에픽 던전 A",
+    da_tab4:"길드 아지트",
+    da_sp1:"9개 분야 · 15개 항목 자동 점검",
+    da_sp2:"요청 당일 가레벨 1차",
+    da_sp3:"약 1달 → 3일 (필드 C)",
+    da_sp4:"6주 · 레벨 6개 · 문서 10종",
+    da_intro:"<strong>레벨 생성 규칙을 직접 정하고</strong>, 도면과 가레벨을 보며 <strong>판단과 지시</strong>를 내렸습니다. AI 세션 3개는 그 규칙과 지시대로 기획, 가레벨, 점검, 문서를 만들었습니다. 규칙이 있으니 결과가 처음부터 기준에 맞게 나오고, 가레벨부터 문서 완성까지 <strong>한 달 걸리던 일이 3일</strong>로 줄었습니다.",
+    da_role_me_k:"나",
+    da_role_me:"규칙 정의, 판단과 지시, 서밋",
+    da_role_ai_k:"AI 세션 3개",
+    da_role_ai:"기획·문서 담당, 레벨 담당, 엔진·퍼포스 담당",
+    da_role_gem_k:"연동 AI",
+    da_role_gem:"제미나이 (레퍼런스, 시안 그림)",
+    da_s1_t:"제가 정한 AI 레벨 생성 규칙",
+    da_s1_d:"AI에게 「알아서 만들어 줘」라고 맡기지 않았습니다. 규칙을 먼저 정하고, AI는 그 규칙 안에서 만들고, 점검기가 그 규칙으로 판정합니다. 저는 도면과 가레벨을 보고 방향을 지시합니다.",
+    da_me:"나",
+    da_ai:"AI",
+    da_f1_t:"규칙 정의",
+    da_f1_d:"리니지라이크 쿼터뷰 기준, 9개 분야",
+    da_f2_t:"규칙 안에서 생성",
+    da_f2_d:"도면, 가레벨, 소품, 내비",
+    da_f3_t:"규칙으로 자동 점검",
+    da_f3_d:"15개 항목을 엔진 데이터로 판정",
+    da_f4_t:"판단과 지시",
+    da_f4_d:"장르 비교, 차별화, 컨셉 기준으로 도면과 가레벨을 보고 지시",
+    da_f5_t:"기준에 맞는 결과",
+    da_f5_d:"가레벨, 컨셉 목업, 레벨 문서",
+    da_rules:"<span>동선</span><span>공간·규격</span><span>게임 화면</span><span>지형</span><span>소품</span><span>몬스터·리소스</span><span>설정·세계관</span><span>문서·이미지</span><span>작업 안전</span>",
+    da_rules_note:"규칙은 작업 중 지적할 때마다 하나씩 더했고, 한 번 정한 규칙은 다음 레벨부터 처음부터 적용됩니다.",
+    da_s2_t:"규칙으로 얻은 것",
+    da_g1_t:"정확도 · 위반을 사람이 찾지 않습니다",
+    da_g1_d:"<li>고칠 때마다 점검기가 동선, 길 폭, 카메라 가림을 다시 판정</li><li>첫 점검에서 문서와 달리 충돌이 켜진 <strong>소품 7,169개</strong>를 찾아 바로잡음</li><li>실제 게임 카메라를 재현해, 화면에서 가려지는 곳을 미리 계산</li>",
+    da_g2_t:"기간 · 한 달이 3일로 줄었습니다",
+    da_g2_d:"<li>필드 C, 에픽 던전 3, 길드 아지트는 <strong>요청 당일 가레벨 1차</strong></li><li>가레벨부터 문서 완성까지 기존 <strong>약 1달</strong>에서 필드 C <strong>3일</strong>로</li><li>규칙과 생성 스크립트를 다음 레벨에 그대로 씀</li>",
+    da_g3_t:"비용 · 기획 단계에서 검증합니다",
+    da_g3_d:"<li>가레벨, 컨셉 목업, 레벨 문서를 <strong>기획자 1명이 AI로</strong> 만듦</li><li><strong>제미나이를 연동</strong>해 레퍼런스 그림과 완성 느낌 시안을 미리 뽑음</li><li>아트 작업 전에 공간과 게임 화면을 확인해, 되돌리는 작업을 줄임</li>",
+    da_report:"원본 보고서 보기 (HTML)",
+    da_blur:"개발 중인 프로젝트라 그림은 블러 처리했습니다. 도면과 배치도는 형태만 보이게 약하게, 완성 결과물은 강하게 흐렸습니다.",
+    da_calls_t:"제 판단과 지시 → AI 실행",
+    da_result:"결과",
+    da_c_sp2:"사냥터 16곳",
+    da_c_sp3:"가레벨→문서 3일 (기존 약 1달)",
+    da_c_sp4:"제미나이 레퍼런스 17장",
+    da_c1_t:"도면 초안",
+    da_c1_d:"영지 설정을 받아 AI가 사냥터 16곳과 동선을 그림",
+    da_c2_t:"도면 피드백",
+    da_c2_d:"도면을 보고 지시하면 AI가 다시 그림. 엔진 작업 전에 큰 틀 확정",
+    da_c3_t:"레퍼런스 그림",
+    da_c3_d:"제미나이로 사냥터마다 레퍼런스 그림을 미리 뽑음 (17장)",
+    da_c4_t:"가레벨, 점검",
+    da_c4_d:"지형, 물길, 소품, 내비를 엔진에 만들고 점검기로 판정",
+    da_c5_t:"문서",
+    da_c5_d:"탑뷰 캡처로 지도를 만들어 레벨 디자인 문서 서밋",
+    da_ck1:"장르 비교 · 도면 검토",
+    da_cm1:"타 리니지라이크 필드와 비교하면 전체 갈래 구조에서 차이가 크다. 섬을 복도로 잇는 구간을, 사냥터가 넓게 맞붙는 덩어리 형태로 바꿀 것",
+    da_ca1:"사냥터끼리 넓은 목으로 붙고 안쪽에 구멍이 뚫린 큰 땅덩어리로 다시 그림",
+    da_ck2:"차별화 · 도면 검토",
+    da_cm2:"앞 필드(B)와 진행 구조가 겹친다. 같은 영지 안에서도 필드마다 동선 경험이 달라야 하니, 큰 틀부터 다른 안을 낼 것",
+    da_ca2:"큰 틀 3안(삼각주, 가운데 허브, 층층 하강)을 그림. 그중 삼각주형을 골라 다시 짬",
+    da_ck3:"컨셉 강화 · 도면 검토",
+    da_cm3:"「손 모양 나무 늪」이라는 이름이 지형에서 읽혀야 한다. 지형 실루엣 자체를 기괴하게 비틀 것",
+    da_ca3:"섬을 소용돌이로 비틀고, 물 쪽으로 손가락 모양 곶을 뻗음",
+    da_ck4:"월드 연결 · 월드맵 검토",
+    da_cm4:"필드 B와 이어지는 월드맵을 기준으로 배치를 정한다. 시안 중 2안 방향으로 맞출 것",
+    da_ca4:"월드맵 시안 2개를 그림. 고른 2안대로 완성된 가레벨 전체를 대각선으로 뒤집어 필드 B 출구와 이음",
+    da_c_res:"엔진 가레벨 탑뷰",
+    da_e_sp1:"구역 4 + 보스룸",
+    da_e_sp2:"레벨 디자인 · 스토리보드 문서",
+    da_e_sp3:"일반 몬스터는 기존 리소스",
+    da_e_sp4:"구역별 제미나이 시안",
+    da_e1_t:"구성안",
+    da_e1_d:"컨셉과 진행을 받아 AI가 구역 크기, 통로, 전투 자리를 짬",
+    da_e2_t:"가레벨, 점검",
+    da_e2_d:"엔진에 가레벨을 만들고 동선, 보스 공간을 점검기로 확인",
+    da_e3_t:"가레벨 캡처",
+    da_e3_d:"같은 화면의 가레벨 캡처를 제미나이에 넣어, 구역마다 완성 느낌 시안을 미리 뽑음",
+    da_e4_t:"제미나이 시안",
+    da_e4_d:"앞 단계의 가레벨 캡처로 뽑은 시안",
+    da_e5_t:"문서",
+    da_e5_d:"레벨 디자인 문서와 스토리보드 문서를 함께 작성",
+    da_ek1:"연출 빌드업 · 가레벨 검토",
+    da_em1:"던전은 초반 빌드업이 핵심이다. 좁은 계단으로 시야를 좁힌 뒤, 첫 방에 들어서는 순간 충격 장면을 보여 줄 것 (고어 없이)",
+    da_ea1:"좁은 내리막 계단 끝 첫 방에, 매달린 순례자들을 들어서자마자 화면에 잡히는 자리에 둠",
+    da_ek2:"전투 공간 · 가레벨 검토",
+    da_em2:"제단은 장식이 아니라 보스전이 벌어지는 바닥이다. 높이차 없는 평면으로 바꿀 것",
+    da_ea2:"두 단 제단을 바닥에 박힌 원판으로 바꿔 보스전 바닥을 비움",
+    da_ek3:"보스 연출 · 가레벨 검토",
+    da_em3:"보스룸의 주인공은 영주다. 시선을 빼앗는 요소를 덜어 내고 영주에게 집중시킬 것",
+    da_ea3:"보스룸 석상 3개를 빼고, 옥좌 위 빛 하나로 시선을 모음",
+    da_e_res:"전체 도면과 동선",
+    da_g_sp2:"클랜 정원 30명 기준",
+    da_g_sp3:"조사부터 가레벨까지 이틀",
+    da_g_sp4:"30여 게임 사례 조사",
+    da_h1_t:"조사",
+    da_h1_d:"회의록 결정과 30여 게임 사례를 AI가 레퍼런스 문서로 정리 및 검증",
+    da_h2_t:"크기안, 1차 배치",
+    da_h2_d:"클랜 정원 30명 기준으로 구역 크기를 정해 1차 가레벨",
+    da_h3_t:"지시 반영",
+    da_h3_d:"가레벨을 보며 지시한 컨셉(성채 저택)과 배치를 바로 반영",
+    da_h4_t:"세부 자리, 점검",
+    da_h4_d:"노점, 카페, 이벤트 자리를 채우고 걷는 거리와 카메라에 보이는 비율 계산",
+    da_hk1:"공간 컨셉 · 가레벨 검토",
+    da_hm1:"기능만 있는 공간에는 머물 이유가 없다. 부유한 저택이나 성을 컨셉으로 잡고, 공간마다 쓰임새가 보이게 할 것",
+    da_ha1:"네모 방 4개와 복도를 성채 저택(성문, 앞마당, 정원, 본관, 훈련 안뜰)으로 다시 짬",
+    da_hk2:"톤 앤 매너 · 가레벨 검토",
+    da_hm2:"놀이 공간이 세계관과 동떨어져 보인다. 유럽 거리 분위기로 바꿀 것",
+    da_ha2:"원형 탁자, 파라솔, 차양 카운터가 있는 거리 카페 테라스로 바꿈",
+    da_hk3:"운영 확장 · 가레벨 검토",
+    da_hm3:"라이브 이벤트와 클랜 행사를 위한 여백이 필요하다. 상징인 분수는 두고 정원 가운데를 비울 것",
+    da_ha3:"분수 양옆에 빈 이벤트 자리 두 칸을 내고, 게임 카메라에 어느 칸이 보이는지 계산",
+    da_h_res:"엔진 가레벨 정원",
+    da_proc_t:"단계별 제작 과정"
   },
   en:{
     page_title:"Lee Jin-yong | Level Designer · Unreal Open World",
@@ -1458,16 +1736,16 @@ const I18N = {
     phil2_desc:"The floor of the Harrenhal raid collapses mid-fight to bring a new environment and mood; a trigger in broken ruins reveals hidden underground ruins not on the map. I aim for flexible levels where unexpected experiences are born.",
     phil3_num:"Data, Logic & AI-driven Design",
     phil3_title:"Faster, Deeper Design with AI and Data",
-    phil3_desc:"On top of systematic design such as BT logic and condition-based Data Layer switching, I add an AI production pipeline built on Claude Code and MCP to iterate quickly from design documents to dummy-level mock-ups. With this approach I completed 2 hunting grounds, 3 dungeons and 1 narrative level in one month, and I'm building an AI-driven level design process the whole team can use.",
+    phil3_desc:"On top of systematic design such as BT logic and condition-based Data Layer switching, I add an AI production pipeline built on Claude Code and MCP to iterate quickly from design documents to dummy-level mock-ups. With this approach I completed 2 hunting grounds, 3 dungeons and 1 narrative level in six weeks, and I'm building an AI-driven level design process the whole team can use.",
     contact_tagline:"Looking for the chance<br>to design new worlds<br><span>together.</span>",
     to_top:"Back to top",
     exp0_year:"2026.10 ~ Present",
     exp0_game:"Dark Priest (DP)",
     exp0_role:"Content Design / AI-driven Level Design",
-    exp0_desc:"Content and level design for field hunting grounds and dungeons in a new UE5 MMORPG. Built 2 hunting grounds, 3 dungeons and 1 narrative level in one month with an AI production pipeline using Claude Code and MCP.",
+    exp0_desc:"Content and level design for field hunting grounds and dungeons in a new UE5 MMORPG. Built 2 hunting grounds, 3 dungeons and 1 narrative level in six weeks with an AI production pipeline using Claude Code and MCP.",
     hc_dp_year:"2026.10 ~ Present",
     hc_dp_desc:"A new MMORPG in development on Unreal Engine 5. I design core content and levels such as field hunting grounds and dungeons, applying an AI production pipeline built on Claude Code and MCP in day-to-day work.",
-    hc_dp_w1:"<strong>Hunting Grounds & Dungeons with an AI Workflow:</strong> Using an AI workflow built on Claude Code and MCP, designed routes and combat spaces and built levels for two 500×500 hunting grounds and three 200×200 dungeons. The hunting grounds went from design sign-off to art request documents in two weeks, and the whole process, including the narrative level, was completed in one month.",
+    hc_dp_w1:"<strong>Hunting Grounds & Dungeons with an AI Workflow:</strong> Using an AI workflow built on Claude Code and MCP, designed routes and combat spaces and built levels for two 500×500 hunting grounds and three 200×200 dungeons. The hunting grounds went from design sign-off to art request documents in two weeks, and the whole process, including the narrative level, was completed in six weeks.",
     tag_ai_pipeline:"AI Level Pipeline",
     hc_dp_w2:"<strong>Data Layer Narrative Level:</strong> Completed a narrative level that changes as the story unfolds, using Unreal Engine 5 Data Layers.",
     hc_dp_w3:"<strong>General-purpose AI Level Tool:</strong> Developed an in-house tool that connects Claude Code and MCP to the local environment, covering everything from design documents to dummy-level mock-ups. Continuously trained it on current level design trends and standardized document formats so it can prototype quickly in any genre. This tool produced the hunting grounds, dungeons and narrative level above in a short time and greatly shortened art requests and collaboration, helping expand AI-driven level design across the team.",
@@ -1507,7 +1785,125 @@ const I18N = {
     sp_cs_1:"Special gimmicks on every 5th stage",
     sp_cs_2:"Dimensional rift · Suppressor · Dimensional pressure",
     sp_cs_3:"Separate Auto / Manual routes",
-    copy_btn:"Copy"
+    copy_btn:"Copy",
+    mod4_eye:"Project 04 · Netmarble Neo · UE5 MMORPG (DP)",
+    mod4_title:"Dark Priest · Levels Built with My AI Level-Generation Rules",
+    proj4_name:"Dark Priest · AI Level Pipeline",
+    phil3_link:"See the AI level pipeline case",
+    da_tab1:"Rules & Results",
+    da_tab2:"Field C · Dead Marsh",
+    da_tab3:"Epic Dungeon A",
+    da_tab4:"Guild Hideout",
+    da_sp1:"9 areas · 15 checks automated",
+    da_sp2:"First blockout on the day of the request",
+    da_sp3:"About 1 month → 3 days (Field C)",
+    da_sp4:"6 weeks · 6 levels · 10 documents",
+    da_intro:"<strong>I wrote the level-generation rules myself</strong> and made the <strong>calls and directions</strong> while reviewing layouts and blockouts. Three AI sessions produced the design, blockout, checks and documents within those rules and directions. Because the rules came first, results met the standard from the start, and going from blockout to finished document dropped from <strong>about a month to 3 days</strong>.",
+    da_role_me_k:"Me",
+    da_role_me:"Rules, calls and directions, submission",
+    da_role_ai_k:"3 AI sessions",
+    da_role_ai:"Design & docs, level building, engine & Perforce",
+    da_role_gem_k:"Linked AI",
+    da_role_gem:"Gemini (reference and concept images)",
+    da_s1_t:"The AI level-generation rules I set",
+    da_s1_d:"I never told the AI to \"just make it.\" The rules come first, the AI builds inside them, and a checker judges the result against them. I review the layouts and blockouts and set the direction.",
+    da_me:"Me",
+    da_ai:"AI",
+    da_f1_t:"Define rules",
+    da_f1_d:"Lineage-like quarter view, 9 areas",
+    da_f2_t:"Generate within the rules",
+    da_f2_d:"Layouts, blockouts, props, navmesh",
+    da_f3_t:"Automated checks against the rules",
+    da_f3_d:"15 checks judged from engine data",
+    da_f4_t:"Calls and directions",
+    da_f4_d:"Review layouts and blockouts against genre, differentiation and concept, then direct",
+    da_f5_t:"Results that meet the standard",
+    da_f5_d:"Blockouts, concept mock-ups, level documents",
+    da_rules:"<span>Routes</span><span>Space & metrics</span><span>Game camera</span><span>Terrain</span><span>Props</span><span>Monsters & resources</span><span>Lore & setting</span><span>Docs & images</span><span>Work safety</span>",
+    da_rules_note:"I added a rule each time I flagged something during work, and every rule applies from the start of the next level.",
+    da_s2_t:"What the rules delivered",
+    da_g1_t:"Accuracy · No one hunts for violations by hand",
+    da_g1_d:"<li>Every fix re-runs the checker on routes, path width and camera occlusion</li><li>The first check found <strong>7,169 props</strong> with collision on, contrary to the docs, and fixed them</li><li>The real game camera is reproduced to compute hidden spots in advance</li>",
+    da_g2_t:"Time · A month became 3 days",
+    da_g2_d:"<li>Field C, Epic Dungeon 3 and the Guild Hideout had a <strong>first blockout on the day of the request</strong></li><li>Blockout to finished document went from <strong>about a month</strong> to <strong>3 days</strong> on Field C</li><li>Rules and generation scripts carry straight over to the next level</li>",
+    da_g3_t:"Cost · Validated at the design stage",
+    da_g3_d:"<li><strong>One designer with AI</strong> produced the blockouts, concept mock-ups and level documents</li><li><strong>Gemini is linked in</strong> to pull reference images and finished-look concepts early</li><li>Space and game camera are checked before art starts, cutting rework</li>",
+    da_report:"Open the original report (HTML)",
+    da_blur:"The project is in development, so images are blurred: layouts lightly, so only shapes show, and finished results heavily.",
+    da_calls_t:"My calls → what the AI did",
+    da_result:"Result",
+    da_c_sp2:"16 hunting spots",
+    da_c_sp3:"Blockout → document in 3 days (was about 1 month)",
+    da_c_sp4:"17 Gemini reference images",
+    da_c1_t:"Layout draft",
+    da_c1_d:"From the territory brief, the AI drew 16 hunting spots and the routes",
+    da_c2_t:"Layout feedback",
+    da_c2_d:"I direct from the layout and the AI redraws, locking the big picture before engine work",
+    da_c3_t:"Reference images",
+    da_c3_d:"Gemini generated a reference image for each hunting spot up front (17)",
+    da_c4_t:"Blockout and checks",
+    da_c4_d:"Terrain, waterways, props and navmesh built in engine and judged by the checker",
+    da_c5_t:"Document",
+    da_c5_d:"Maps made from top-view captures, level design document submitted",
+    da_ck1:"Genre comparison · Layout review",
+    da_cm1:"Compared with other Lineage-like fields, the overall branching structure is too different. Replace the islands joined by corridors with large masses where hunting spots meet along wide edges.",
+    da_ca1:"Redrew it as one large landmass with hunting spots joined by wide necks and open holes inside",
+    da_ck2:"Differentiation · Layout review",
+    da_cm2:"The progression overlaps with the previous field (B). Each field in the same territory needs a different route experience, so propose different options from the big picture down.",
+    da_ca2:"Drew 3 big-picture options (delta, central hub, stepped descent); the delta was chosen and rebuilt",
+    da_ck3:"Concept · Layout review",
+    da_cm3:"The name \"Swamp of Hand-shaped Trees\" has to read in the terrain. Twist the terrain silhouette itself into something eerie.",
+    da_ca3:"Twisted the islands into a swirl and stretched finger-shaped capes into the water",
+    da_ck4:"World link · World map review",
+    da_cm4:"Set the placement from the world map that connects to Field B. Follow option 2 of the drafts.",
+    da_ca4:"Drew 2 world-map drafts. Following option 2, flipped the finished blockout diagonally to meet the Field B exit",
+    da_c_res:"Engine blockout, top view",
+    da_e_sp1:"4 zones + boss room",
+    da_e_sp2:"Level design and storyboard docs",
+    da_e_sp3:"Regular monsters from existing assets",
+    da_e_sp4:"Gemini concept per zone",
+    da_e1_t:"Structure",
+    da_e1_d:"From the concept and progression, the AI laid out zone sizes, passages and combat spots",
+    da_e2_t:"Blockout and checks",
+    da_e2_d:"Blockout built in engine; routes and boss space verified by the checker",
+    da_e3_t:"Blockout capture",
+    da_e3_d:"A blockout capture goes into Gemini to get a finished-look concept for each zone early",
+    da_e4_t:"Gemini concept",
+    da_e4_d:"Concept generated from the blockout capture in the previous step",
+    da_e5_t:"Documents",
+    da_e5_d:"Level design document and storyboard written together",
+    da_ek1:"Build-up · Blockout review",
+    da_em1:"The opening build-up is what makes a dungeon. Narrow the view with a tight staircase, then hit the player with a shocking scene the moment they enter the first room (no gore).",
+    da_ea1:"At the end of a narrow descending staircase, placed hanging pilgrims where the camera catches them as soon as you enter the first room",
+    da_ek2:"Combat space · Blockout review",
+    da_em2:"The altar is not decoration; it is the floor of the boss fight. Make it flat with no height change.",
+    da_ea2:"Replaced the two-tier altar with a disc set into the floor, clearing the boss arena",
+    da_ek3:"Boss staging · Blockout review",
+    da_em3:"The lord is the star of the boss room. Strip out anything that steals attention and focus it on him.",
+    da_ea3:"Removed 3 statues from the boss room and drew the eye with a single light above the throne",
+    da_e_res:"Full layout and routes",
+    da_g_sp2:"Sized for a 30-member clan",
+    da_g_sp3:"Research to blockout in 2 days",
+    da_g_sp4:"30+ games researched",
+    da_h1_t:"Research",
+    da_h1_d:"The AI compiled meeting decisions and 30+ game examples into a verified reference document",
+    da_h2_t:"Sizing and first layout",
+    da_h2_d:"Zone sizes set for a 30-member clan, then a first blockout",
+    da_h3_t:"Directions applied",
+    da_h3_d:"The concept (fortified manor) and layout I directed from the blockout applied right away",
+    da_h4_t:"Details and checks",
+    da_h4_d:"Stalls, café and event spots filled in; walking distance and on-camera share calculated",
+    da_hk1:"Space concept · Blockout review",
+    da_hm1:"A purely functional space gives no reason to stay. Use a wealthy manor or castle as the concept, and make each space's purpose visible.",
+    da_ha1:"Rebuilt 4 square rooms and a corridor into a fortified manor: gate, forecourt, garden, main hall, training yard",
+    da_hk2:"Tone & manner · Blockout review",
+    da_hm2:"The leisure area feels detached from the world. Give it a European street mood.",
+    da_ha2:"Turned it into a street café terrace with round tables, parasols and an awning counter",
+    da_hk3:"Live ops · Blockout review",
+    da_hm3:"Live events and clan gatherings need open space. Keep the signature fountain and clear the middle of the garden.",
+    da_ha3:"Opened two empty event plots on either side of the fountain and calculated which one the game camera shows",
+    da_h_res:"Engine blockout, garden",
+    da_proc_t:"Step by step"
   },
   ja:{
     page_title:"イ・ジニョン | Level Designer · Unreal Open World",
@@ -1668,16 +2064,16 @@ const I18N = {
     phil2_desc:"ハレンの巨城のレイド中に床が崩れて新たな環境と雰囲気が生まれ、壊れた遺跡のトリガーを作動させると地図にない地下遺跡が見つかるなど、予測不能な体験が生まれる柔軟なレベルを目指します。",
     phil3_num:"データ・ロジック・AIに基づく設計",
     phil3_title:"AIとデータで設計のスピードと深さを高める",
-    phil3_desc:"BTロジックや条件に応じたData Layer切り替えなどのシステム的な設計に、Claude Code・MCPを連携したAI制作パイプラインを加え、企画書からダミーレベルのモックアップまでを素早く反復します。この方法で大型狩場2種・ダンジョン3種・ナラティブレベル1種を1ヶ月で完成させ、チーム全体で使えるAIレベルデザインプロセスを構築しています。",
+    phil3_desc:"BTロジックや条件に応じたData Layer切り替えなどのシステム的な設計に、Claude Code・MCPを連携したAI制作パイプラインを加え、企画書からダミーレベルのモックアップまでを素早く反復します。この方法で大型狩場2種・ダンジョン3種・ナラティブレベル1種を6週間で完成させ、チーム全体で使えるAIレベルデザインプロセスを構築しています。",
     contact_tagline:"新しい世界を<br>共に設計する<br><span>機会をお待ちしています。</span>",
     to_top:"トップへ",
     exp0_year:"2026.10 ~ 在職中",
     exp0_game:"ダークプリースト (DP)",
     exp0_role:"コンテンツ企画 / AIベースのレベルデザイン",
-    exp0_desc:"UE5新規MMORPGのフィールド狩場・ダンジョンなど主要コンテンツとレベル企画を担当。Claude Code・MCP連携のAI制作パイプラインで狩場2種・ダンジョン3種・ナラティブレベル1種を1ヶ月で完成。",
+    exp0_desc:"UE5新規MMORPGのフィールド狩場・ダンジョンなど主要コンテンツとレベル企画を担当。Claude Code・MCP連携のAI制作パイプラインで狩場2種・ダンジョン3種・ナラティブレベル1種を6週間で完成。",
     hc_dp_year:"2026.10 ~ 現在",
     hc_dp_desc:"Unreal Engine 5で開発中の新規MMORPGです。フィールド狩場やダンジョンなど主要コンテンツとレベル企画を担当し、Claude Code・MCPベースのAI制作パイプラインを実務に適用しています。",
-    hc_dp_w1:"<strong>AIワークフローによる狩場・ダンジョン制作:</strong> Claude Code・MCP連携のAIワークフローで、500×500規模の大型狩場2種と200×200規模のダンジョン3種の動線・戦闘空間の企画とレベル構築を実施。狩場は2週間で企画承認からアート発注資料の提出まで完了し、ナラティブレベルを含む全工程を1ヶ月で完了。",
+    hc_dp_w1:"<strong>AIワークフローによる狩場・ダンジョン制作:</strong> Claude Code・MCP連携のAIワークフローで、500×500規模の大型狩場2種と200×200規模のダンジョン3種の動線・戦闘空間の企画とレベル構築を実施。狩場は2週間で企画承認からアート発注資料の提出まで完了し、ナラティブレベルを含む全工程を6週間で完了。",
     tag_ai_pipeline:"AIレベルパイプライン",
     hc_dp_w2:"<strong>データレイヤーによるナラティブレベル:</strong> Unreal Engine 5のData Layerを活用し、物語の展開に応じて変化するナラティブレベルを1種完成。",
     hc_dp_w3:"<strong>汎用AIレベル制作ツール:</strong> Claude CodeとMCPをローカル環境に連携し、企画書作成からダミーレベルのモックアップまでをつなぐ自社ツールを開発。最新のレベルデザイントレンドと標準化された資料フォーマットを継続的に学習させ、ジャンルを問わず素早くプロトタイピングできるよう改良。このツールで上記の狩場・ダンジョン・ナラティブレベルを短期間で制作し、アートパートとの発注・協業スピードを大幅に短縮。チーム内のAI活用レベルデザインプロセスの拡大に貢献。",
@@ -1717,7 +2113,125 @@ const I18N = {
     sp_cs_1:"5の倍数ステージに特殊ギミック",
     sp_cs_2:"次元の裂け目 · 抑制器 · 次元圧力",
     sp_cs_3:"Auto / Manual 動線の分離",
-    copy_btn:"コピー"
+    copy_btn:"コピー",
+    mod4_eye:"Project 04 · Netmarble Neo · UE5 MMORPG (DP)",
+    mod4_title:"ダークプリースト · AIレベル生成ルールで作ったレベル",
+    proj4_name:"ダークプリースト · AIレベルパイプライン",
+    phil3_link:"AIレベルパイプラインの事例を見る",
+    da_tab1:"ルールと成果",
+    da_tab2:"フィールドC · 死の沼地",
+    da_tab3:"エピックダンジョンA",
+    da_tab4:"ギルドアジト",
+    da_sp1:"9分野 · 15項目を自動チェック",
+    da_sp2:"依頼当日に仮レベル1次",
+    da_sp3:"約1ヶ月 → 3日 (フィールドC)",
+    da_sp4:"6週間 · レベル6つ · 資料10種",
+    da_intro:"<strong>レベル生成ルールを自分で定め</strong>、図面と仮レベルを見ながら<strong>判断と指示</strong>を出しました。3つのAIセッションがそのルールと指示どおりに企画・仮レベル・チェック・資料を作りました。ルールがあるので最初から基準に合った結果が出て、仮レベルから資料完成まで<strong>1ヶ月かかっていた作業が3日</strong>になりました。",
+    da_role_me_k:"自分",
+    da_role_me:"ルール定義、判断と指示、提出",
+    da_role_ai_k:"AIセッション3つ",
+    da_role_ai:"企画・資料担当、レベル担当、エンジン・Perforce担当",
+    da_role_gem_k:"連携AI",
+    da_role_gem:"Gemini（リファレンス、イメージ案）",
+    da_s1_t:"自分で定めたAIレベル生成ルール",
+    da_s1_d:"AIに「おまかせで作って」とは頼みませんでした。先にルールを決め、AIはそのルールの中で作り、チェッカーがそのルールで判定します。私は図面と仮レベルを見て方向を指示します。",
+    da_me:"自分",
+    da_ai:"AI",
+    da_f1_t:"ルール定義",
+    da_f1_d:"リネージュライクのクォータービュー基準、9分野",
+    da_f2_t:"ルール内で生成",
+    da_f2_d:"図面、仮レベル、小物、ナビ",
+    da_f3_t:"ルールで自動チェック",
+    da_f3_d:"15項目をエンジンデータで判定",
+    da_f4_t:"判断と指示",
+    da_f4_d:"ジャンル比較・差別化・コンセプトを基準に図面と仮レベルを見て指示",
+    da_f5_t:"基準に合った成果",
+    da_f5_d:"仮レベル、コンセプトモックアップ、レベル資料",
+    da_rules:"<span>動線</span><span>空間・規格</span><span>ゲーム画面</span><span>地形</span><span>小物</span><span>モンスター・リソース</span><span>設定・世界観</span><span>資料・画像</span><span>作業の安全</span>",
+    da_rules_note:"ルールは作業中に指摘するたびに1つずつ追加し、一度決めたルールは次のレベルから最初に適用されます。",
+    da_s2_t:"ルールで得たもの",
+    da_g1_t:"精度 · 違反を人が探さない",
+    da_g1_d:"<li>修正のたびにチェッカーが動線・道幅・カメラの遮りを再判定</li><li>初回チェックで資料と異なりコリジョンが有効だった<strong>小物7,169個</strong>を発見し修正</li><li>実際のゲームカメラを再現し、画面で隠れる場所を事前に計算</li>",
+    da_g2_t:"期間 · 1ヶ月が3日に",
+    da_g2_d:"<li>フィールドC、エピックダンジョン3、ギルドアジトは<strong>依頼当日に仮レベル1次</strong></li><li>仮レベルから資料完成まで、従来<strong>約1ヶ月</strong>からフィールドCは<strong>3日</strong>に</li><li>ルールと生成スクリプトを次のレベルにそのまま使用</li>",
+    da_g3_t:"コスト · 企画段階で検証",
+    da_g3_d:"<li>仮レベル・コンセプトモックアップ・レベル資料を<strong>企画者1人がAIで</strong>制作</li><li><strong>Geminiを連携</strong>し、リファレンス画像と完成イメージ案を先に生成</li><li>アート作業の前に空間とゲーム画面を確認し、手戻りを削減</li>",
+    da_report:"元のレポートを見る (HTML)",
+    da_blur:"開発中のプロジェクトのため画像はぼかしています。図面と配置図は形だけ見えるよう弱く、完成物は強くぼかしました。",
+    da_calls_t:"私の判断と指示 → AIの実行",
+    da_result:"結果",
+    da_c_sp2:"狩場16か所",
+    da_c_sp3:"仮レベル→資料 3日（従来 約1ヶ月）",
+    da_c_sp4:"Geminiリファレンス17枚",
+    da_c1_t:"図面の初案",
+    da_c1_d:"領地設定を受けてAIが狩場16か所と動線を描く",
+    da_c2_t:"図面フィードバック",
+    da_c2_d:"図面を見て指示するとAIが描き直す。エンジン作業前に大枠を確定",
+    da_c3_t:"リファレンス画像",
+    da_c3_d:"Geminiで狩場ごとにリファレンス画像を先に生成（17枚）",
+    da_c4_t:"仮レベル、チェック",
+    da_c4_d:"地形・水路・小物・ナビをエンジンに作り、チェッカーで判定",
+    da_c5_t:"資料",
+    da_c5_d:"トップビューのキャプチャで地図を作り、レベルデザイン資料を提出",
+    da_ck1:"ジャンル比較 · 図面レビュー",
+    da_cm1:"他のリネージュライクのフィールドと比べると、全体の分岐構造に大きな差がある。島を通路でつなぐ区間を、狩場同士が広く接する塊の形に変えること",
+    da_ca1:"狩場同士が広い首でつながり、内側に穴が開いた大きな陸塊として描き直した",
+    da_ck2:"差別化 · 図面レビュー",
+    da_cm2:"前のフィールド（B）と進行構造が重なる。同じ領地でもフィールドごとに動線体験が違うべきなので、大枠から別案を出すこと",
+    da_ca2:"大枠3案（三角州、中央ハブ、段々下降）を描き、三角州型を選んで組み直した",
+    da_ck3:"コンセプト強化 · 図面レビュー",
+    da_cm3:"「手の形の木の沼」という名前が地形から読み取れるべき。地形のシルエット自体を不気味にねじること",
+    da_ca3:"島を渦状にねじり、水側に指の形の岬を伸ばした",
+    da_ck4:"ワールド接続 · ワールドマップレビュー",
+    da_cm4:"フィールドBとつながるワールドマップを基準に配置を決める。案のうち2案の方向に合わせること",
+    da_ca4:"ワールドマップ案を2つ描き、選んだ2案どおりに完成済みの仮レベル全体を対角線で反転してフィールドBの出口とつないだ",
+    da_c_res:"エンジン仮レベル トップビュー",
+    da_e_sp1:"区域4 + ボス部屋",
+    da_e_sp2:"レベルデザイン・絵コンテ資料",
+    da_e_sp3:"通常モンスターは既存リソース",
+    da_e_sp4:"区域ごとのGemini案",
+    da_e1_t:"構成案",
+    da_e1_d:"コンセプトと進行を受けてAIが区域の大きさ、通路、戦闘位置を組む",
+    da_e2_t:"仮レベル、チェック",
+    da_e2_d:"エンジンに仮レベルを作り、動線とボス空間をチェッカーで確認",
+    da_e3_t:"仮レベルのキャプチャ",
+    da_e3_d:"同じ画面の仮レベルキャプチャをGeminiに入れ、区域ごとに完成イメージ案を先に生成",
+    da_e4_t:"Gemini案",
+    da_e4_d:"前の段階の仮レベルキャプチャから生成した案",
+    da_e5_t:"資料",
+    da_e5_d:"レベルデザイン資料と絵コンテ資料を一緒に作成",
+    da_ek1:"演出のビルドアップ · 仮レベルレビュー",
+    da_em1:"ダンジョンは序盤のビルドアップが肝心。狭い階段で視野を絞った後、最初の部屋に入った瞬間に衝撃的な場面を見せること（ゴア表現なし）",
+    da_ea1:"狭い下り階段の先の最初の部屋で、吊るされた巡礼者たちを入った瞬間に画面に映る位置に置いた",
+    da_ek2:"戦闘空間 · 仮レベルレビュー",
+    da_em2:"祭壇は装飾ではなくボス戦が行われる床だ。高低差のない平面に変えること",
+    da_ea2:"2段の祭壇を床に埋め込んだ円盤に変え、ボス戦の床を空けた",
+    da_ek3:"ボス演出 · 仮レベルレビュー",
+    da_em3:"ボス部屋の主役は領主だ。視線を奪う要素を減らし、領主に集中させること",
+    da_ea3:"ボス部屋の石像3体を外し、玉座の上の光ひとつで視線を集めた",
+    da_e_res:"全体図面と動線",
+    da_g_sp2:"クラン定員30人基準",
+    da_g_sp3:"調査から仮レベルまで2日",
+    da_g_sp4:"30余りのゲーム事例を調査",
+    da_h1_t:"調査",
+    da_h1_d:"議事録の決定事項と30余りのゲーム事例をAIがリファレンス資料にまとめ検証",
+    da_h2_t:"サイズ案、1次配置",
+    da_h2_d:"クラン定員30人基準で区域の大きさを決めて1次仮レベル",
+    da_h3_t:"指示の反映",
+    da_h3_d:"仮レベルを見て指示したコンセプト（城砦の邸宅）と配置をすぐに反映",
+    da_h4_t:"細部の配置、チェック",
+    da_h4_d:"露店・カフェ・イベント位置を埋め、歩く距離とカメラに映る割合を計算",
+    da_hk1:"空間コンセプト · 仮レベルレビュー",
+    da_hm1:"機能だけの空間には留まる理由がない。裕福な邸宅や城をコンセプトにし、空間ごとに用途が見えるようにすること",
+    da_ha1:"四角い部屋4つと通路を城砦の邸宅（城門、前庭、庭園、本館、訓練中庭）に組み直した",
+    da_hk2:"トーン&マナー · 仮レベルレビュー",
+    da_hm2:"遊びの空間が世界観から浮いて見える。ヨーロッパの街並みの雰囲気に変えること",
+    da_ha2:"丸テーブル、パラソル、日よけ付きカウンターのある街角カフェテラスに変えた",
+    da_hk3:"運営拡張 · 仮レベルレビュー",
+    da_hm3:"ライブイベントやクラン行事のための余白が必要だ。象徴の噴水は残し、庭園の中央を空けること",
+    da_ha3:"噴水の両脇に空きイベント枠を2つ設け、ゲームカメラにどの枠が映るか計算した",
+    da_h_res:"エンジン仮レベル 庭園",
+    da_proc_t:"段階別の制作過程"
   },
   zh:{
     page_title:"李珍勇 | Level Designer · Unreal Open World",
@@ -1878,16 +2392,16 @@ const I18N = {
     phil2_desc:"赫伦堡突袭中地面崩塌带来全新的环境与氛围，在破碎遗迹中触发机关便能发现地图上没有的地下遗迹 ·  · 我追求能诞生不可预测体验的灵活关卡。",
     phil3_num:"基于数据·逻辑·AI的设计",
     phil3_title:"用AI与数据提升设计的速度与深度",
-    phil3_desc:"在BT逻辑、按条件切换Data Layer等系统化设计之上，加入联动Claude Code·MCP的AI制作流程，从策划文档到Dummy关卡原型快速迭代。以此方式在1个月内完成大型狩猎场2个、地下城3个、叙事关卡1个，并正在打造全团队可共用的AI关卡设计流程。",
+    phil3_desc:"在BT逻辑、按条件切换Data Layer等系统化设计之上，加入联动Claude Code·MCP的AI制作流程，从策划文档到Dummy关卡原型快速迭代。以此方式在6周内完成大型狩猎场2个、地下城3个、叙事关卡1个，并正在打造全团队可共用的AI关卡设计流程。",
     contact_tagline:"期待与您<br>共同设计<br><span>新的世界。</span>",
     to_top:"返回顶部",
     exp0_year:"2026.10 ~ 在职",
     exp0_game:"Dark Priest (DP)",
     exp0_role:"内容策划 / 基于AI的关卡设计",
-    exp0_desc:"负责UE5新款MMORPG的野外狩猎场、地下城等核心内容与关卡策划。通过Claude Code·MCP联动的AI制作流程，1个月内完成狩猎场2个、地下城3个、叙事关卡1个。",
+    exp0_desc:"负责UE5新款MMORPG的野外狩猎场、地下城等核心内容与关卡策划。通过Claude Code·MCP联动的AI制作流程，6周内完成狩猎场2个、地下城3个、叙事关卡1个。",
     hc_dp_year:"2026.10 ~ 至今",
     hc_dp_desc:"基于虚幻引擎5开发中的新款MMORPG。负责野外狩猎场、地下城等核心内容与关卡策划，并在实际工作中应用基于Claude Code·MCP的AI制作流程。",
-    hc_dp_w1:"<strong>基于AI工作流的狩猎场·地下城制作:</strong> 通过Claude Code·MCP联动的AI工作流，完成2个500×500规模大型狩猎场和3个200×200规模地下城的动线、战斗空间策划及关卡搭建。狩猎场在2周内完成策划确认并交付美术需求文档，包括叙事关卡在内的全部流程1个月内完成。",
+    hc_dp_w1:"<strong>基于AI工作流的狩猎场·地下城制作:</strong> 通过Claude Code·MCP联动的AI工作流，完成2个500×500规模大型狩猎场和3个200×200规模地下城的动线、战斗空间策划及关卡搭建。狩猎场在2周内完成策划确认并交付美术需求文档，包括叙事关卡在内的全部流程6周内完成。",
     tag_ai_pipeline:"AI关卡制作流程",
     hc_dp_w2:"<strong>基于数据层的叙事关卡:</strong> 利用虚幻引擎5 Data Layer，完成1个随剧情推进而变化的叙事关卡。",
     hc_dp_w3:"<strong>通用AI关卡制作工具:</strong> 将Claude Code与MCP接入本地环境，开发从策划文档编写到Dummy关卡原型全流程的自研工具。持续学习最新关卡设计趋势与标准化文档格式，使其可不限类型快速制作原型。借助该工具在短期内产出上述狩猎场、地下城与叙事关卡，并大幅缩短与美术的需求对接与协作时间，推动团队内AI关卡设计流程的推广。",
@@ -1927,7 +2441,125 @@ const I18N = {
     sp_cs_1:"每逢5的倍数关卡加入特殊机关",
     sp_cs_2:"次元裂缝 · 抑制器 · 次元压力",
     sp_cs_3:"Auto / Manual 动线分离",
-    copy_btn:"复制"
+    copy_btn:"复制",
+    mod4_eye:"Project 04 · Netmarble Neo · UE5 MMORPG (DP)",
+    mod4_title:"Dark Priest · 用AI关卡生成规则制作的关卡",
+    proj4_name:"Dark Priest · AI关卡制作流程",
+    phil3_link:"查看AI关卡制作流程案例",
+    da_tab1:"规则与成果",
+    da_tab2:"野外C · 死亡沼泽",
+    da_tab3:"史诗地下城A",
+    da_tab4:"公会据点",
+    da_sp1:"9个领域 · 15项自动检查",
+    da_sp2:"需求当天完成第一版白盒",
+    da_sp3:"约1个月 → 3天 (野外C)",
+    da_sp4:"6周 · 6个关卡 · 10类文档",
+    da_intro:"<strong>关卡生成规则由我亲自制定</strong>，并在查看平面图和白盒时做出<strong>判断与指示</strong>。3个AI会话按照这些规则和指示完成策划、白盒、检查和文档。有了规则，结果从一开始就符合标准，从白盒到文档完成<strong>原本约1个月的工作缩短到3天</strong>。",
+    da_role_me_k:"我",
+    da_role_me:"定义规则、判断与指示、提交",
+    da_role_ai_k:"3个AI会话",
+    da_role_ai:"策划·文档、关卡搭建、引擎·Perforce",
+    da_role_gem_k:"联动AI",
+    da_role_gem:"Gemini（参考图、概念图）",
+    da_s1_t:"我制定的AI关卡生成规则",
+    da_s1_d:"我从不让AI\"随便做\"。先定规则，AI在规则内制作，检查器按规则判定。我查看平面图和白盒并指示方向。",
+    da_me:"我",
+    da_ai:"AI",
+    da_f1_t:"定义规则",
+    da_f1_d:"以类天堂斜45度视角为准，9个领域",
+    da_f2_t:"在规则内生成",
+    da_f2_d:"平面图、白盒、道具、导航",
+    da_f3_t:"按规则自动检查",
+    da_f3_d:"用引擎数据判定15项",
+    da_f4_t:"判断与指示",
+    da_f4_d:"以品类对比、差异化、概念为标准审阅平面图和白盒并指示",
+    da_f5_t:"符合标准的成果",
+    da_f5_d:"白盒、概念原型、关卡文档",
+    da_rules:"<span>动线</span><span>空间·规格</span><span>游戏画面</span><span>地形</span><span>道具</span><span>怪物·资源</span><span>设定·世界观</span><span>文档·图片</span><span>作业安全</span>",
+    da_rules_note:"工作中每指出一个问题就加一条规则，规则一旦确定，下一个关卡从一开始就适用。",
+    da_s2_t:"规则带来的成果",
+    da_g1_t:"准确性 · 不再靠人找违规",
+    da_g1_d:"<li>每次修改后检查器都会重新判定动线、路宽和镜头遮挡</li><li>首次检查发现<strong>7,169个道具</strong>与文档不符开启了碰撞，并加以修正</li><li>复现实际游戏镜头，提前计算画面中被遮挡的位置</li>",
+    da_g2_t:"周期 · 1个月缩短到3天",
+    da_g2_d:"<li>野外C、史诗地下城3、公会据点均在<strong>需求当天完成第一版白盒</strong></li><li>从白盒到文档完成，由原来<strong>约1个月</strong>缩短到野外C的<strong>3天</strong></li><li>规则和生成脚本可直接用于下一个关卡</li>",
+    da_g3_t:"成本 · 在策划阶段验证",
+    da_g3_d:"<li>白盒、概念原型、关卡文档由<strong>1名策划借助AI</strong>完成</li><li><strong>联动Gemini</strong>，提前生成参考图和成品效果概念图</li><li>在美术制作前确认空间和游戏画面，减少返工</li>",
+    da_report:"查看原始报告 (HTML)",
+    da_blur:"项目仍在开发中，图片已做模糊处理：平面图和布局图轻度模糊仅显示形状，成品重度模糊。",
+    da_calls_t:"我的判断与指示 → AI执行",
+    da_result:"结果",
+    da_c_sp2:"16处狩猎点",
+    da_c_sp3:"白盒→文档 3天（原约1个月）",
+    da_c_sp4:"17张Gemini参考图",
+    da_c1_t:"平面图初稿",
+    da_c1_d:"AI根据领地设定绘制16处狩猎点和动线",
+    da_c2_t:"平面图反馈",
+    da_c2_d:"我看图下指示，AI重新绘制，在引擎制作前敲定大框架",
+    da_c3_t:"参考图",
+    da_c3_d:"用Gemini提前为每个狩猎点生成参考图（17张）",
+    da_c4_t:"白盒与检查",
+    da_c4_d:"在引擎中搭建地形、水道、道具和导航，并用检查器判定",
+    da_c5_t:"文档",
+    da_c5_d:"用俯视截图制作地图，提交关卡设计文档",
+    da_ck1:"品类对比 · 平面图审阅",
+    da_cm1:"与其他类天堂野外相比，整体分支结构差异很大。把用走廊连接岛屿的区段，改成狩猎点大面积相连的块状形态",
+    da_ca1:"重新绘制为狩猎点通过宽阔颈部相连、内部有空洞的大块陆地",
+    da_ck2:"差异化 · 平面图审阅",
+    da_cm2:"与前一个野外（B）的推进结构重叠。同一领地内每个野外的动线体验也要不同，从大框架开始提出不同方案",
+    da_ca2:"绘制了3个大框架方案（三角洲、中央枢纽、逐层下降），选定三角洲型后重新搭建",
+    da_ck3:"强化概念 · 平面图审阅",
+    da_cm3:"\"手形树沼泽\"这个名字要能从地形上看出来。把地形轮廓本身扭曲得诡异",
+    da_ca3:"把岛屿扭成漩涡状，并向水面伸出手指形的岬角",
+    da_ck4:"世界衔接 · 世界地图审阅",
+    da_cm4:"以与野外B相连的世界地图为准确定布局，按方案2的方向调整",
+    da_ca4:"绘制2个世界地图方案。按选定的方案2，把已完成的白盒整体沿对角线翻转，与野外B出口衔接",
+    da_c_res:"引擎白盒俯视图",
+    da_e_sp1:"4个区域 + Boss房",
+    da_e_sp2:"关卡设计 · 分镜文档",
+    da_e_sp3:"普通怪物使用现有资源",
+    da_e_sp4:"各区域Gemini概念图",
+    da_e1_t:"构成方案",
+    da_e1_d:"AI根据概念和流程规划区域大小、通道和战斗位置",
+    da_e2_t:"白盒与检查",
+    da_e2_d:"在引擎中搭建白盒，用检查器确认动线和Boss空间",
+    da_e3_t:"白盒截图",
+    da_e3_d:"把同一画面的白盒截图输入Gemini，提前为每个区域生成成品效果概念图",
+    da_e4_t:"Gemini概念图",
+    da_e4_d:"由上一步白盒截图生成的概念图",
+    da_e5_t:"文档",
+    da_e5_d:"同时完成关卡设计文档和分镜文档",
+    da_ek1:"演出铺垫 · 白盒审阅",
+    da_em1:"地下城的关键在于开头的铺垫。用狭窄楼梯收窄视野后，在进入第一个房间的瞬间展示冲击性场景（不含血腥）",
+    da_ea1:"在狭窄下行楼梯尽头的第一个房间，把被吊起的朝圣者放在一进门就能入镜的位置",
+    da_ek2:"战斗空间 · 白盒审阅",
+    da_em2:"祭坛不是装饰，而是Boss战的地面。改成没有高低差的平面",
+    da_ea2:"把两层祭坛改为嵌入地面的圆盘，腾出Boss战地面",
+    da_ek3:"Boss演出 · 白盒审阅",
+    da_em3:"Boss房的主角是领主。去掉抢夺视线的元素，让视线集中在领主身上",
+    da_ea3:"去掉Boss房的3座石像，用王座上方的一束光聚焦视线",
+    da_e_res:"整体平面图与动线",
+    da_g_sp2:"按30人公会规模",
+    da_g_sp3:"从调研到白盒2天",
+    da_g_sp4:"调研30余款游戏案例",
+    da_h1_t:"调研",
+    da_h1_d:"AI把会议纪要的决定和30余款游戏案例整理成参考文档并加以验证",
+    da_h2_t:"尺寸方案与第一版布局",
+    da_h2_d:"按30人公会规模确定区域大小，完成第一版白盒",
+    da_h3_t:"落实指示",
+    da_h3_d:"立即落实我看白盒后指示的概念（城堡宅邸）和布局",
+    da_h4_t:"细节布置与检查",
+    da_h4_d:"布置摊位、咖啡馆和活动位置，并计算步行距离和镜头可见比例",
+    da_hk1:"空间概念 · 白盒审阅",
+    da_hm1:"只有功能的空间没有停留的理由。以富裕的宅邸或城堡为概念，让每个空间的用途一目了然",
+    da_ha1:"把4个方形房间和走廊重新规划为城堡宅邸（城门、前院、花园、主楼、训练庭院）",
+    da_hk2:"风格调性 · 白盒审阅",
+    da_hm2:"娱乐空间与世界观脱节。改成欧洲街道的氛围",
+    da_ha2:"改成带圆桌、遮阳伞和遮阳篷柜台的街边咖啡露台",
+    da_hk3:"运营扩展 · 白盒审阅",
+    da_hm3:"需要为线上活动和公会活动留出空间。保留标志性喷泉，清空花园中央",
+    da_ha3:"在喷泉两侧留出两块空活动位，并计算游戏镜头能看到哪一块",
+    da_h_res:"引擎白盒 · 花园",
+    da_proc_t:"分阶段制作过程"
   }
 };
 
