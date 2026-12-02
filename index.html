@@ -347,6 +347,10 @@ footer{border-top:1px solid var(--border-hairline);padding:24px var(--gutter);te
 .ai-flow{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0;padding:0;}
 .ai-flow li{border:1px solid var(--border-hairline);border-radius:var(--radius-sm);padding:12px;display:flex;flex-direction:column;gap:6px;background:var(--bg-surface);}
 .ai-flow li.me{border-color:var(--accent-dim);}
+.ai-flow.k-flow{grid-template-columns:repeat(4,1fr);}
+.ai-flow.k-flow .ai-who{font-family:var(--font-mono);color:var(--accent);border-color:var(--accent-dim);}
+.flow-lane{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px dashed var(--border-strong);border-radius:var(--radius-sm);font-size:.8rem;color:var(--ink-secondary);}
+.flow-lane .fa{font-size:.72rem;color:var(--accent);}
 .ai-flow b{font-size:.86rem;font-weight:600;}
 .ai-flow .ai-d{font-size:.78rem;color:var(--ink-secondary);line-height:1.55;}
 .ai-who{align-self:flex-start;flex-shrink:0;font-family:var(--font-en);font-size:.66rem;font-weight:600;padding:1px 6px;border-radius:3px;border:1px solid var(--border-strong);color:var(--ink-muted);}
@@ -390,7 +394,7 @@ button.hl-tag:hover{border-color:var(--accent);}
   .quick-jump button:nth-child(-n+2){border-bottom:1px solid var(--border-hairline);}
 }
 @media(max-width:900px){
-  .ai-flow{grid-template-columns:1fr 1fr;}
+  .ai-flow,.ai-flow.k-flow{grid-template-columns:1fr 1fr;}
   .ai-roles,.ai-gains,.ai-calls-wrap{grid-template-columns:1fr;}
 }
 @media(prefers-reduced-motion:reduce){
@@ -813,6 +817,12 @@ button.hl-tag:hover{border-color:var(--accent);}
       <div class="modal-content" id="content-kings">
             <div class="modal-panel active" id="kings-openworld">
               <div class="spec-grid"><div class="spec"><span class="spec-k">01 · Region</span><span class="spec-v" data-i18n="sp_ko_1">골든투스 · 카스타미어</span></div><div class="spec"><span class="spec-k">02 · Duration</span><span class="spec-v" data-i18n="sp_ko_2">3.5개월</span></div><div class="spec"><span class="spec-k">03 · Engine</span><span class="spec-v" data-i18n="sp_ko_3">Unreal Engine 5</span></div><div class="spec"><span class="spec-k">04 · Output</span><span class="spec-v" data-i18n="sp_ko_4">지형 · 식생 · 퀘스트 동선 · 필드 콘텐츠</span></div></div>
+              <div class="wf-step">
+                <div class="wf-step-header"><div class="wf-step-num"><i class="fa fa-stream"></i></div><div class="wf-step-title" data-i18n="kf_title">오픈월드 필드 제작 흐름</div></div>
+                <ol class="ai-flow k-flow"><li><span class="ai-who">01</span><b data-i18n="kf_1_t">평면도</b><span class="ai-d" data-i18n="kf_1_d">환경 설정 후 콘텐츠 분포, 필드 배치 요소, 퀘스트 동선을 평면도로 설계</span></li><li><span class="ai-who">02</span><b data-i18n="kf_2_t">1차 지형</b><span class="ai-d" data-i18n="kf_2_d">랜드스케이프로 지형을 1차 생성하고, 크기 기준 프랍을 세우며 지형 컨셉과 전투 영역을 잡음</span></li><li><span class="ai-who">03</span><b data-i18n="kf_3_t">랜드마크 목업</b><span class="ai-d" data-i18n="kf_3_d">랜드마크 내부를 도면과 함께 세부 설계해 목업</span></li><li><span class="ai-who">04</span><b data-i18n="kf_4_t">콘텐츠 목업</b><span class="ai-d" data-i18n="kf_4_d">그 밖의 필드 콘텐츠를 목업</span></li><li><span class="ai-who">05</span><b data-i18n="kf_5_t">인게임 플레이</b><span class="ai-d" data-i18n="kf_5_d">식생과 NPC 더미를 올리고 직접 플레이하며 검증</span></li><li><span class="ai-who">06</span><b data-i18n="kf_6_t">컨펌 · 아트 발주</b><span class="ai-d" data-i18n="kf_6_d">리뷰 컨펌 후 아트 파트에 발주</span></li><li><span class="ai-who">07</span><b data-i18n="kf_7_t">작업 중 수정</b><span class="ai-d" data-i18n="kf_7_d">퀘스트 변경이나 아트 작업에 맞춰 레벨 수정</span></li></ol>
+                <div class="flow-lane"><i class="fa fa-redo-alt"></i><span data-i18n="kf_lane">작은 지형 다듬기는 2단계부터 끝까지 계속합니다.</span></div>
+              </div>
+              <div class="wf-divider"></div>
               <div class="wf-step wf-video">
                 <div class="wf-step-header">
                   <div class="wf-step-num"><i class="fa fa-play"></i></div>
@@ -1585,7 +1595,23 @@ const I18N = {
     da_h_res:"엔진 가레벨 정원",
     da_proc_t:"단계별 제작 과정",
     sc_ai_tab:"AI 레벨 생성 규칙으로 만든 레벨",
-    sc_ai_cap:"DP 레벨 디자인 작업 보고서 원문 · 프레임 안에서 스크롤해 보세요 · <a href=\"./dp_ai_report.html\" target=\"_blank\" rel=\"noopener\">새 창에서 열기</a>"
+    sc_ai_cap:"DP 레벨 디자인 작업 보고서 원문 · 프레임 안에서 스크롤해 보세요 · <a href=\"./dp_ai_report.html\" target=\"_blank\" rel=\"noopener\">새 창에서 열기</a>",
+    kf_title:"오픈월드 필드 제작 흐름",
+    kf_1_t:"평면도",
+    kf_1_d:"환경 설정 후 콘텐츠 분포, 필드 배치 요소, 퀘스트 동선을 평면도로 설계",
+    kf_2_t:"1차 지형",
+    kf_2_d:"랜드스케이프로 지형을 1차 생성하고, 크기 기준 프랍을 세우며 지형 컨셉과 전투 영역을 잡음",
+    kf_3_t:"랜드마크 목업",
+    kf_3_d:"랜드마크 내부를 도면과 함께 세부 설계해 목업",
+    kf_4_t:"콘텐츠 목업",
+    kf_4_d:"그 밖의 필드 콘텐츠를 목업",
+    kf_5_t:"인게임 플레이",
+    kf_5_d:"식생과 NPC 더미를 올리고 직접 플레이하며 검증",
+    kf_6_t:"컨펌 · 아트 발주",
+    kf_6_d:"리뷰 컨펌 후 아트 파트에 발주",
+    kf_7_t:"작업 중 수정",
+    kf_7_d:"퀘스트 변경이나 아트 작업에 맞춰 레벨 수정",
+    kf_lane:"작은 지형 다듬기는 2단계부터 끝까지 계속합니다."
   },
   en:{
     page_title:"Lee Jin-yong | Level Designer · Unreal Open World",
@@ -1915,7 +1941,23 @@ const I18N = {
     da_h_res:"Engine blockout, garden",
     da_proc_t:"Step by step",
     sc_ai_tab:"Levels built with AI generation rules",
-    sc_ai_cap:"Original DP level design report · scroll inside the frame · <a href=\"./dp_ai_report.html\" target=\"_blank\" rel=\"noopener\">Open in a new tab</a>"
+    sc_ai_cap:"Original DP level design report · scroll inside the frame · <a href=\"./dp_ai_report.html\" target=\"_blank\" rel=\"noopener\">Open in a new tab</a>",
+    kf_title:"Open-world field workflow",
+    kf_1_t:"Floor plan",
+    kf_1_d:"After setting up the environment, plan content distribution, field elements and quest routes on a floor plan",
+    kf_2_t:"First-pass terrain",
+    kf_2_d:"Generate the landscape and stand scale props to set the terrain concept and combat areas",
+    kf_3_t:"Landmark mock-up",
+    kf_3_d:"Detail landmark interiors with layouts and mock them up",
+    kf_4_t:"Content mock-ups",
+    kf_4_d:"Mock up the remaining field content",
+    kf_5_t:"In-game play",
+    kf_5_d:"Add dummy foliage and NPCs, then play it in game",
+    kf_6_t:"Sign-off · art request",
+    kf_6_d:"After review sign-off, hand the request to the art team",
+    kf_7_t:"Revisions in production",
+    kf_7_d:"Revise the level as quests change and art comes in",
+    kf_lane:"Small terrain touch-ups continue from step 2 to the end."
   },
   ja:{
     page_title:"イ・ジニョン | Level Designer · Unreal Open World",
@@ -2245,7 +2287,23 @@ const I18N = {
     da_h_res:"エンジン仮レベル 庭園",
     da_proc_t:"段階別の制作過程",
     sc_ai_tab:"AIレベル生成ルールで作ったレベル",
-    sc_ai_cap:"DPレベルデザイン作業レポート原文 · フレーム内でスクロールしてご覧ください · <a href=\"./dp_ai_report.html\" target=\"_blank\" rel=\"noopener\">新しいタブで開く</a>"
+    sc_ai_cap:"DPレベルデザイン作業レポート原文 · フレーム内でスクロールしてご覧ください · <a href=\"./dp_ai_report.html\" target=\"_blank\" rel=\"noopener\">新しいタブで開く</a>",
+    kf_title:"オープンワールドフィールド制作フロー",
+    kf_1_t:"平面図",
+    kf_1_d:"環境設定の後、コンテンツ分布・フィールド配置要素・クエスト動線を平面図で設計",
+    kf_2_t:"1次地形",
+    kf_2_d:"ランドスケープで地形を1次生成し、サイズ基準のプロップを置きながら地形コンセプトと戦闘エリアを決める",
+    kf_3_t:"ランドマークのモックアップ",
+    kf_3_d:"ランドマーク内部を図面とともに詳細設計しモックアップ",
+    kf_4_t:"コンテンツのモックアップ",
+    kf_4_d:"その他のフィールドコンテンツをモックアップ",
+    kf_5_t:"インゲームプレイ",
+    kf_5_d:"植生・NPCのダミーを置き、実際にプレイして検証",
+    kf_6_t:"承認・アート発注",
+    kf_6_d:"レビュー承認後、アートパートに発注",
+    kf_7_t:"制作中の修正",
+    kf_7_d:"クエスト変更やアート作業に合わせてレベルを修正",
+    kf_lane:"細かな地形の調整は2段階目から最後まで続けます。"
   },
   zh:{
     page_title:"李珍勇 | Level Designer · Unreal Open World",
@@ -2575,7 +2633,23 @@ const I18N = {
     da_h_res:"引擎白盒 · 花园",
     da_proc_t:"分阶段制作过程",
     sc_ai_tab:"用AI关卡生成规则制作的关卡",
-    sc_ai_cap:"DP关卡设计工作报告原文 · 可在框内滚动查看 · <a href=\"./dp_ai_report.html\" target=\"_blank\" rel=\"noopener\">在新标签页打开</a>"
+    sc_ai_cap:"DP关卡设计工作报告原文 · 可在框内滚动查看 · <a href=\"./dp_ai_report.html\" target=\"_blank\" rel=\"noopener\">在新标签页打开</a>",
+    kf_title:"开放世界野外制作流程",
+    kf_1_t:"平面图",
+    kf_1_d:"完成环境设置后，用平面图规划内容分布、野外布置要素和任务动线",
+    kf_2_t:"初版地形",
+    kf_2_d:"用地形系统生成初版地形，放置尺寸参照道具，确定地形概念和战斗区域",
+    kf_3_t:"地标原型",
+    kf_3_d:"结合平面图细化地标内部设计并制作原型",
+    kf_4_t:"内容原型",
+    kf_4_d:"制作其他野外内容原型",
+    kf_5_t:"游戏内试玩",
+    kf_5_d:"放置植被和NPC占位后亲自试玩验证",
+    kf_6_t:"确认 · 美术需求",
+    kf_6_d:"评审确认后向美术提交需求",
+    kf_7_t:"制作中修改",
+    kf_7_d:"根据任务变更和美术制作调整关卡",
+    kf_lane:"细微的地形打磨从第2步一直持续到最后。"
   }
 };
 
